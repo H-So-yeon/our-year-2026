@@ -11913,7 +11913,7 @@ function qr(url){
 }
 function statusText(i){return '<span class="dot '+(online[i]?'on':'')+'"></span>'+(online[i]?'연결 완료':'접속 대기 중')}
 function setup(){
- return '<form class="card config" id="setup"><h2>우리 부부 연말결산</h2><p class="low">먼저 시작을 누른 폰의 설정으로 함께 시작해요.</p><div class="names">'+g.names.map((n,i)=>'<label><span class="eyebrow">0'+(i+1)+'</span> '+(i===person()?'내 이름':'상대 이름')+'<input maxlength="10" name="n'+i+'" placeholder="'+esc(n)+'"></label>').join('')+'</div><div class="setupRow"><select name="course" aria-label="질문 코스"><option value="short">핵심 12문항 · 약 30분</option><option value="all">전체 30문항 · 약 75분</option></select><button class="go" id="start">결산식 시작　→</button></div><details id="extras"><summary>질문 고르기 · 직접 추가하기</summary><div id="choices" style="max-height:35vh;overflow:auto;margin:.8em 0"></div><label>우리만의 질문 <span class="low">한 줄에 하나씩, 최대 30개</span><textarea name="extra" rows="2" maxlength="1300" placeholder="우리 집에서 제일 좋아하는 자리는?"></textarea></label></details></form>'
+ return '<form class="card config" id="setup"><h2>우리 부부 연말결산</h2><p class="low">먼저 시작을 누른 폰의 설정으로 함께 시작해요.</p><div class="names">'+g.names.map((n,i)=>'<label><span class="eyebrow">0'+(i+1)+'</span> '+(i?'남편 이름':'아내 이름')+'<input maxlength="10" name="n'+i+'" placeholder="'+esc(n)+'"></label>').join('')+'</div><div class="setupRow"><select name="course" aria-label="질문 코스"><option value="short">핵심 12문항 · 약 30분</option><option value="all">전체 30문항 · 약 75분</option></select><button class="go" id="start">결산식 시작　→</button></div><details id="extras"><summary>질문 고르기 · 직접 추가하기</summary><div id="choices" style="max-height:35vh;overflow:auto;margin:.8em 0"></div><label>우리만의 질문 <span class="low">한 줄에 하나씩, 최대 30개</span><textarea name="extra" rows="2" maxlength="1300" placeholder="우리 집에서 제일 좋아하는 자리는?"></textarea></label></details></form>'
 }
 function initSetup(){
  const f=$('setup');if(!f)return
@@ -12030,7 +12030,8 @@ const headIcons={
 }
 const headBtn=(op,label)=>btn('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+headIcons[op]+'</svg>',op,'small iconBtn','aria-label="'+label+'" title="'+label+'"')
 function header(){
- const controls=(g.i>=0&&role?headBtn('menu','목차'):'')+(!role||role===1&&mode==='duo'?headBtn('qr','QR 코드'):'')+headBtn('new','초기화')+(role?'':headBtn('full','전체 화면'))
+ const qrOnPage=g.i===-1&&(!role||!online[1])
+ const controls=(g.i>=0&&role?headBtn('menu','목차'):'')+(!qrOnPage&&(!role||role===1&&mode==='duo')?headBtn('qr','QR 코드'):'')+headBtn('new','초기화')+(role?'':headBtn('full','전체 화면'))
  return '<header>'+brand()+'<div class="row">'+controls+'</div></header>'
 }
 function modeCard(name,title,sub,icon){
