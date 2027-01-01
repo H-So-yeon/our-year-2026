@@ -78,18 +78,18 @@ button.brand{background:none;border:0;box-shadow:none!important;padding:0;border
 @media(max-width:360px){.mobile header .chip{display:none}}
 html.calendar-open,html.calendar-open body{overflow:hidden;overscroll-behavior:none}
 #calendar{position:fixed;inset:0;z-index:120;display:grid;place-items:center;overflow:hidden;isolation:isolate;touch-action:manipulation}
-#calendar .calWall{position:absolute;inset:0;background:#ffd461}
+#calendar .calWall{position:absolute;inset:0;background:var(--wall,#ffd461)}
 #calendar .day{display:block;position:relative;box-sizing:border-box;max-width:none;margin:0 0 1.6vh 1.6vw;width:min(85vw,67vh);width:min(85vw,67svh);height:auto;padding:0;border:0;border-radius:0;box-shadow:none;background:none;line-height:0;cursor:pointer;transform:none;user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:10px}
 #calendar .day:focus-visible{outline:3px dashed #005942}
 #calendar .day:focus:not(:focus-visible){outline:0}
 #calendar .day svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
 #calendar svg text{font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;line-height:1;font-weight:900}
-#calendar .plate{position:absolute;inset:0;transform:translate(-4.5%,3.65%);background:#008363}
+#calendar .plate{position:absolute;inset:0;transform:translate(-4.5%,3.65%);background:var(--plate,#008363)}
 #calendar .leaf{position:relative;z-index:1}
 #calendar .binding{position:absolute;z-index:2;top:0;left:0}
 #calendar .hand{animation:invitation 2.4s ease-in-out infinite}
 #calendar .fibres{position:absolute;inset:0;pointer-events:none;z-index:5;background-repeat:repeat;opacity:.8}
-#calendar.ripping .plate:after{content:"";position:absolute;top:9.15%;right:-4.5%;height:87%;width:5%;background:#008363}
+#calendar.ripping .plate:after{content:"";position:absolute;top:9.15%;right:-4.5%;height:87%;width:5%;background:var(--plate,#008363)}
 #calendar.ripping .hand{animation:none}
 @keyframes invitation{0%,65%,100%{transform:translateX(0)}78%{transform:translateX(9px)}}
 @media(prefers-reduced-motion:reduce){#calendar *{transition:none!important;animation:none!important}}
@@ -199,6 +199,22 @@ header .wordmark use{filter:url(#creamPrint)}
 header .iconBtn,.mobile header .iconBtn{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
 header .iconBtn svg{width:24px;height:24px;display:block}
 @media(max-width:820px){header .iconBtn,.mobile header .iconBtn{width:40px;height:40px}header .iconBtn svg{width:22px;height:22px}}
+#notice{z-index:125}
+#calendar[data-part]:not(.ripping) .day{animation:partIn .5s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes partIn{from{transform:translateY(-110vh) rotate(-5deg)}}
+.pickHead{display:block;margin:1em 0 .2em;color:var(--hot);font-size:.9em}
+.topList{display:grid;gap:.55em}#edit .topList label{display:flex;align-items:center;gap:.6em}#edit .topList input{margin:0}.topList b{width:1.1em;color:var(--hot);text-align:center}
+.answer.list,.mobile .pair .answer.list,.book .answer.list{text-align:left;font-size:clamp(16px,1.7vw,34px);line-height:1.5}
+.mobile .pair .answer.list{font-size:1em}
+.envelope{width:min(70%,190px)}
+#edit .photoBox{display:flex;align-items:center;justify-content:center;gap:.9em;border:2px dashed currentColor;background:#ffd461;padding:.7em .9em;cursor:pointer;position:relative;text-align:left}
+#edit .photoBox svg{width:1.9em;flex:none}#edit .photoBox span{display:grid;gap:.1em}#edit .photoBox b{font-size:.88em}#edit .photoBox small{font-size:.75em;font-weight:600}
+#edit .photoBox input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}#edit .photoBox:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+#thumb:empty{display:none}
+.ribbon{display:block;flex:none;height:auto;width:min(100%,calc(var(--w)*4.7em));margin:0 auto -.1em;overflow:visible}
+.compact .ribbon{width:min(100%,calc(var(--w)*3.5em))}
+.book .ribbon{width:min(100%,calc(var(--w)*3.3em))}
+.mobile .pair .ribbon{width:min(100%,calc(var(--w)*3.5em))}
 </style></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs>
 <filter id="creamPrint" color-interpolation-filters="sRGB" x="-1%" y="-1%" width="102%" height="102%"><feFlood flood-color="#fff2d7"/><feComposite in2="SourceAlpha" operator="in"/></filter>
@@ -11848,41 +11864,100 @@ const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g
 function pal(i){
  return '<svg aria-hidden="true" viewBox="16 28 496 492" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#person'+i+'"/></svg>'
 }
-const sections=['올해의 장면','소비대상','취향결산','우리 부부 어워즈','이심전심','한 해 돌아보기','2027년의 우리','타임캡슐','우리만의 질문']
-const kinds={text:'동시 공개',pic:'사진 한 장',award:'후보 등록 · 투표',point:'손가락 지목',quiz:'서로 맞히기',letter:'편지 쓰기'}
-const questions=[
- [0,'text','우리의 2026년을 한 단어로 표현한다면?','답을 공개하고 그 단어를 고른 이유를 이야기해 봐요.'],
- [0,'pic','올해의 사진 한 장은?','앨범에서 딱 한 장을 골라 그날의 장면에 제목을 붙여요.'],
- [0,'text','우리 둘이 해낸 가장 큰일은?','1월의 우리에게 알려주고 싶은 소식을 적어요.'],
- [1,'award','올해 가장 잘 산 물건은?','각자 후보를 하나씩 내고, 공개 후 30초씩 추천해 봐요.'],
- [1,'award','가격을 듣고 두 번 놀란 가성비템은?','기억나는 가격과 얼마나 자주 쓰는지 적어 봐요.'],
- [1,'award','이젠 이거 없이 어떻게 살지?','일상의 작은 불편을 없애준 물건을 찾아봐요.'],
- [1,'award','카드 긁던 나를 말릴 수 있다면?','돈이 가장 아까웠던 소비에 올해의 호구상을 줘요.'],
- [1,'award','우리 집 분위기를 살린 일등 공신은?','소파부터 작은 쿠션까지, 우리 집에서 제일 마음에 드는 물건!'],
- [1,'award','처음엔 반대했는데 지금은 최애?','상대의 안목을 인정하게 된 반전의 소비를 골라요.'],
- [2,'award','한 번 더 가고 싶은 올해의 맛집은?','그 집에 가면 꼭 시킬 메뉴도 함께 적어요.'],
- [2,'text','올해 우리 집 최고의 한 끼는?','처음 해본 요리도, 한밤중에 끓인 라면도 좋아요.'],
- [2,'text','엔딩이 아쉬웠던 작품은?','영화, 드라마, 게임 중 하나를 골라요. 스포일러는 살짝만!'],
- [2,'pic','한 번 더 하고 싶은 데이트는?','그날 찍은 사진이 있다면 함께 올려 봐요.'],
- [3,'text','우리 둘만 아는 올해의 명대사는?','그때 그 말투까지 살려서 한 번씩 읽어봐요.'],
- [3,'text','올해 상대가 제일 귀여웠던 순간은?','상대는 기억하지 못할 사소한 순간이면 더 좋아요.'],
- [3,'text','상대에게 고생했상을 준다면?','내가 옆에서 본 상대의 노력을 구체적으로 적어줘요.'],
- [4,'point','“딱 5분만 더”를 더 많이 한 사람은?','셋을 세기 전에 각자 한 명을 선택해요.'],
- [4,'point','택배가 더 자주 온 사람은?','공동 구매였다는 해명은 공개 후에 들어볼게요.'],
- [4,'point','내년에 갑자기 새 취미에 빠질 사람은?','어떤 취미일지도 상상해 봐요.'],
- [4,'quiz','내일 하루가 통째로 빈다면?','내 선택과 상대가 고를 답을 각각 골라요.',['집에서 뒹굴기','근교 드라이브','맛집 탐방','쇼핑']],
- [4,'quiz','우리에게 여행 티켓이 생긴다면?','각자 가고 싶은 곳을 고르고 상대의 답을 맞혀 봐요.',['바닷가 휴양지','도시 여행','산속 오두막','한국']],
- [4,'quiz','지친 날 제일 받고 싶은 선물은?','내가 원하는 것과 상대가 원하는 것을 골라요.',['따뜻한 한 끼','혼자만의 시간','꼭 안아주기','집안일 면제']],
- [5,'text','올해의 나에게 꼭 해주고 싶은 칭찬은?','남들은 몰라도 나는 아는 작은 성취를 떠올려요.'],
- [5,'text','힘든 날, 내 편이 되어준 순간은?','그날 상대가 해준 말이나 행동을 들려줘요.'],
- [5,'text','이 사람과 결혼하길 잘했다고 느낀 날은?','구체적인 장면 하나를 떠올려요.'],
- [6,'text','2027년, 우리 둘이 꼭 해볼 한 가지는?','첫걸음을 언제 뗄지도 같이 정해 봐요.'],
- [6,'text','내년의 나를 위해 시작할 습관은?','상대에게 어떤 응원을 받고 싶은지도 적어요.'],
- [6,'text','내년 우리 부부의 슬로건은?','냉장고에 붙여두고 싶은 한 줄을 적어요.'],
- [7,'text','1년 뒤 오늘, 우린 뭘 하고 있을까?','사는 곳, 일, 취미 중 하나를 구체적으로 예언해 봐요.'],
- [7,'letter','내년 오늘의 당신에게','오늘 함께 읽고, 연말결산을 저장해 1년 뒤 다시 열어 봐요.']
+const sections=['2026년을 돌아보며','2026 소비대상','2026 취향결산','우리 부부 어워즈','우리는 서로를 얼마나 알까?','조금은 진지한 2026년 회고','Hello, 2027!','2027년 예언의 시간','우리만의 질문']
+// year, title, subtitle, wall, back plate, main colour, text colour of each part page
+const partPages=[
+ ['2026','년을 돌아보며','가볍게 추억을 떠올려 볼까요?','#ffb9c0','#dc3624','#00664d','#cf3120'],
+ ['2026','소비대상','의견이 갈리면 30초씩 변론해요','#008363','#ffd461','#dc3624','#005b45'],
+ ['2026','취향결산','서로의 답을 먼저 맞혀 보세요','#f6a14b','#b8371f','#1d6a86','#b8371f'],
+ ['2026','우리 부부 어워즈','서로에게 상을 주는 시간','#dc3624','#ffb9c0','#d2476a','#8f1f2f'],
+ ['2026','부부 이심전심','우리는 서로를 얼마나 알고 있을까?','#7cc4b8','#0d5a55','#e0581f','#0d5a55'],
+ ['2026','진지한 회고','한 해를 천천히 마음에 담아요','#22365c','#ffd461','#2f4b80','#22365c'],
+ ['2027','Hello, 새해!','내년의 우리를 함께 설계해요','#8fc1e8','#ffd461','#e03828','#1c5d94'],
+ ['2027','예언의 시간','내년 결산식 때 다시 열어 봐요','#bba6dc','#ffb9c0','#6a4a8c','#4b2f6b'],
+ ['2026','우리만의 질문','직접 만든 질문에 답해 봐요','#ffd461','#dc3624','#00664d','#cf3120']
 ]
-const all=questions.map((_,i)=>String(i)),short=[0,1,3,7,9,13,17,19,24,25,28,29].map(String)
+const kinds={text:'동시 공개',pic:'사진 한 장',award:'후보 등록 · 투표',point:'손가락 지목',guess:'서로 맞히기',match:'이심전심',gift:'서로에게',top:'목록 채우기',score:'100점 만점',letter:'봉인 편지'}
+const questions=[
+ [0,'text','올해를 한 단어로 표현한다면?','각자 생각하고 동시에 공개해요.'],
+ [0,'top','2026년 주요 사건 TOP 5','각자 떠오르는 사건을 적고, 공개한 뒤 함께 타임라인을 완성해요.',5],
+ [0,'pic','올해의 사진','앨범에서 1분 안에 딱 한 장을 골라요.'],
+ [0,'score','올해의 나에게 점수를 준다면?','100점 만점으로 매기고 이유를 들려줘요.'],
+ [1,'award','올해의 소비 대상','올해 가장 잘 산 물건은?'],
+ [1,'award','가성비상','가격 대비 가장 만족스러운 물건은?'],
+ [1,'award','삶의 질 향상상','이제는 없으면 못 사는 물건은?'],
+ [1,'award','올해의 호구상','돈이 가장 아까웠던 소비는?'],
+ [1,'award','올해의 유물상','사놓고 거의 안 쓴 물건은?'],
+ [1,'award','올해의 플렉스상','가장 큰마음 먹고 한 소비는?'],
+ [1,'award','올해의 인테리어상','우리 집에서 가장 마음에 드는 아이템은?'],
+ [1,'award','반전의 소비상','상대가 살 때 반대했지만 지금은 만족하는 물건은?'],
+ [2,'guess','올해의 음식','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [2,'guess','올해의 맛집','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [2,'guess','올해의 여행지 또는 장소','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [2,'guess','올해의 영화 & 드라마','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [2,'guess','올해의 노래','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [2,'guess','올해의 유튜브 채널','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [2,'guess','올해의 취미','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [2,'guess','올해의 집밥','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [2,'guess','올해의 데이트','내 답을 적고, 상대가 뭐라고 쓸지 맞혀 봐요.'],
+ [3,'gift','올해의 감동상','상대방에게 가장 감동했던 순간은?'],
+ [3,'gift','올해의 개그상','상대방 때문에 가장 크게 웃었던 순간은?'],
+ [3,'gift','올해의 명언상','상대방이 했던 가장 기억에 남는 말은?'],
+ [3,'gift','올해의 킹받상','상대방이 가장 킹받았던 순간은?'],
+ [3,'gift','올해의 귀요미상','상대방이 가장 귀여웠던 순간은?'],
+ [3,'gift','올해의 성장상','상대방이 가장 많이 발전한 부분은?'],
+ [3,'gift','올해의 고생했상','상대방의 노력을 인정해 주고 싶은 일은?'],
+ [3,'gift','올해의 사랑했상','역시 이 사람이랑 결혼하길 잘했다고 느낀 순간은?'],
+ [4,'guess','올해 내가 가장 많이 했던 말은?','내 답을 적고, 상대가 쓸 답도 맞혀 봐요.'],
+ [4,'guess','올해 내가 가장 스트레스받았던 일은?','내 답을 적고, 상대가 쓸 답도 맞혀 봐요.'],
+ [4,'guess','올해 내가 가장 행복했던 순간은?','내 답을 적고, 상대가 쓸 답도 맞혀 봐요.'],
+ [4,'guess','지금 내가 가장 갖고 싶은 물건은?','내 답을 적고, 상대가 쓸 답도 맞혀 봐요.'],
+ [4,'guess','내년에 내가 가장 이루고 싶은 것은?','내 답을 적고, 상대가 쓸 답도 맞혀 봐요.'],
+ [4,'match','올해 우리가 가장 많이 싸운 주제는?','둘의 답이 같을까요? 각자 적고 동시에 공개해요.'],
+ [4,'point','올해 돈을 더 많이 쓴 사람은?','셋을 세고 둘 중 한 명을 동시에 골라요.'],
+ [4,'point','올해 더 많이 삐진 사람은?','셋을 세고 둘 중 한 명을 동시에 골라요.'],
+ [4,'point','올해 더 많이 양보한 사람은?','셋을 세고 둘 중 한 명을 동시에 골라요.'],
+ [4,'point','올해 배달을 더 많이 시키자고 한 사람은?','셋을 세고 둘 중 한 명을 동시에 골라요.'],
+ [4,'point','올해 더 계획적으로 살았던 사람은?','셋을 세고 둘 중 한 명을 동시에 골라요.'],
+ [4,'point','올해 상대방을 더 귀찮게 한 사람은?','셋을 세고 둘 중 한 명을 동시에 골라요.'],
+ [4,'point','내년에 더 큰 사고를 칠 것 같은 사람은?','셋을 세고 둘 중 한 명을 동시에 골라요.'],
+ [5,'text','올해 내가 가장 잘한 일은?','작은 일이어도 괜찮아요. 스스로를 칭찬해 줘요.'],
+ [5,'text','올해 가장 아쉬웠던 일은?','공개한 뒤에 이유를 이야기해 봐요.'],
+ [5,'text','올해 가장 힘들었던 순간은?','어떻게 지나왔는지도 함께 들려줘요.'],
+ [5,'text','올해 새롭게 알게 된 나의 모습은?','나도 몰랐던 내 모습을 떠올려 봐요.'],
+ [5,'award','올해 우리 부부가 가장 잘한 결정은?','후보를 하나씩 내고 함께 하나를 정해요.'],
+ [5,'text','우리 관계에서 계속 유지하고 싶은 것은?','내년에도 지키고 싶은 우리만의 것을 적어요.'],
+ [5,'text','내년에 우리가 조금 더 노력했으면 하는 것은?','서로 한 가지씩만 부드럽게 적어요.'],
+ [5,'gift','올해 미처 표현하지 못했던 고마움은?','상대방에게 직접 전하는 마음으로 적어요.'],
+ [6,'top','내년의 개인 목표 3가지','내년의 나를 위한 목표를 적어요.',3],
+ [6,'top','내년의 부부 공동 목표 3가지','각자 적고, 공개한 뒤 함께 세 가지로 정리해요.',3],
+ [6,'text','내년에 꼭 가고 싶은 여행지는?','언제쯤 갈지도 이야기해 봐요.'],
+ [6,'text','내년에 사고 싶은 물건은?','내년 소비대상 후보를 미리 적어요.'],
+ [6,'text','내년에 새롭게 도전해 보고 싶은 것은?','첫걸음을 언제 뗄지도 정해 봐요.'],
+ [6,'text','내년에 함께 만들고 싶은 생활 습관은?','둘이 같이 할 수 있는 것으로 골라요.'],
+ [6,'text','내년에는 그만하고 싶은 것은?','2026년에 두고 갈 것을 적어요.'],
+ [6,'award','2027년 우리 부부의 슬로건은?','후보를 하나씩 내고 함께 하나를 정해요.'],
+ [7,'text','내년 이맘때 우리는 어디에서 살고 있을까?','내년 결산식 때 맞았는지 확인해요.'],
+ [7,'text','내년 이맘때 각자 어떤 일을 하고 있을까?','나와 상대의 모습을 함께 예언해요.'],
+ [7,'text','내년에 가장 큰 지출은 무엇일까?','금액까지 예언하면 더 재밌어요.'],
+ [7,'text','내년에 우리에게 어떤 새로운 변화가 생길까?','내년 결산식 때 맞았는지 확인해요.'],
+ [7,'text','내년에는 어떤 취미에 빠져 있을까?','나와 상대의 취미를 함께 예언해요.'],
+ [7,'text','내년의 우리는 지금보다 얼마나 행복할까?','숫자도 좋고 말로 적어도 좋아요.'],
+ [7,'letter','1년 뒤의 당신에게','편지는 지금 공개하지 않고 봉인해요. 내년 결산식 때 열어 봐요.']
+]
+const all=questions.map((_,i)=>String(i))
+const courses={
+ short:[0,2,4,7,11,12,13,20,24,25,28,29,36,41,42,49,51,57,61,64].map(String),
+ best:[0,1,2,3,4,5,6,7,9,11,12,13,14,15,20,21,22,24,25,27,28,29,31,32,35,36,38,41,42,44,46,49,51,52,56,57,58,60,61,64].map(String),
+ all
+}
+// these questions get a large photo box instead of the small attach button
+const photoBox=k=>{const n=Number(k);return q(k)[1]==='pic'||n>=4&&n<=20||[32,52,53].includes(n)}
+const courseName={short:'짧게',best:'추천',all:'전체'}
+const spent=n=>{const m=Math.max(5,Math.round(n/2)*5);return m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'')}
+const isPart=k=>/^p[0-8]$/.test(k||''),onlyQuestions=()=>g.list.filter(k=>!isPart(k))
+const plain=s=>String(s).toLowerCase().replace(/[^0-9a-z\u3131-\uD79D]/g,'')
+const alike=(a,b)=>{const x=plain(a),y=plain(b);return !!x&&!!y&&(x===y||Math.min(x.length,y.length)>1&&(x.includes(y)||y.includes(x)))}
 const joinLink=/^\/join\/[0-9a-f]{18}$/.test(location.pathname)
 const direct=!joinLink&&!/^\/[a-f0-9]{10,24}$/.test(location.pathname)
 function randomID(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')}
@@ -11901,7 +11976,7 @@ async function claim(){
 }
 let role=0,rev=0,links=[],online=[false,false],offset=0,db,g,busy=false,noticeTimer,photo='',prevKey='',loading=false
 const fresh=()=>({names:['아내','남편'],i:-1,list:[],custom:[],r:{},until:0,home:false,deadline:0})
-const id=()=>(g.list||[])[g.i],round=()=>g.r[id()]||{a:[null,null],v:[0,0],phase:'ask',win:0},q=(k=id())=>questions[k]||[8,'text',g.custom[Number(k.slice(1))],'각자의 답을 적고 동시에 공개해요.']
+const id=()=>(g.list||[])[g.i],round=()=>g.r[id()]||{a:[null,null],v:[0,0],phase:'ask',win:0},q=(k=id())=>isPart(k)?[+k[1],'part',sections[+k[1]],'']:questions[k]||[8,'text',g.custom[Number(k.slice(1))],'각자의 답을 적고 동시에 공개해요.']
 const names=()=>g.names.map(esc),person=()=>role-1
 const btn=(s,op,c='',attr='')=>'<button type="button" class="'+c+'" data-do="'+op+'" '+attr+'>'+s+'</button>'
 function notify(s,t=3300){clearTimeout(noticeTimer);$('notice').textContent=s;if(t)noticeTimer=setTimeout(()=>$('notice').textContent='',t)}
@@ -11913,24 +11988,41 @@ function qr(url){
 }
 function statusText(i){return '<span class="dot '+(online[i]?'on':'')+'"></span>'+(online[i]?'연결 완료':'접속 대기 중')}
 function setup(){
- return '<form class="card config" id="setup"><h2>우리 부부 연말결산</h2><p class="low">먼저 시작을 누른 폰의 설정으로 함께 시작해요.</p><div class="names">'+g.names.map((n,i)=>'<label><span class="eyebrow">0'+(i+1)+'</span> '+(i?'남편 이름':'아내 이름')+'<input maxlength="10" name="n'+i+'" placeholder="'+esc(n)+'"></label>').join('')+'</div><div class="setupRow"><select name="course" aria-label="질문 코스"><option value="short">핵심 12문항 · 약 30분</option><option value="all">전체 30문항 · 약 75분</option></select><button class="go" id="start">결산식 시작　→</button></div><details id="extras"><summary>질문 고르기 · 직접 추가하기</summary><div id="choices" style="max-height:35vh;overflow:auto;margin:.8em 0"></div><label>우리만의 질문 <span class="low">한 줄에 하나씩, 최대 30개</span><textarea name="extra" rows="2" maxlength="1300" placeholder="우리 집에서 제일 좋아하는 자리는?"></textarea></label></details></form>'
+ return '<form class="card config" id="setup"><h2>우리 부부 연말결산</h2><p class="low">먼저 시작을 누른 폰의 설정으로 함께 시작해요.</p><div class="names">'+g.names.map((n,i)=>'<label><span class="eyebrow">0'+(i+1)+'</span> '+(i?'남편 이름':'아내 이름')+'<input maxlength="10" name="n'+i+'" placeholder="'+esc(n)+'"></label>').join('')+'</div><div class="setupRow"><select name="course" aria-label="질문 코스">'+['best','short','all'].map(c=>'<option value="'+c+'">'+courseName[c]+' '+courses[c].length+'문항 · 약 '+spent(courses[c].length)+'</option>').join('')+'<option value="custom" hidden>직접 고른 질문</option></select><button class="go" id="start">결산식 시작　→</button></div><details id="extras"><summary>질문 고르기 · 직접 추가하기 <span class="low" id="picked"></span></summary><div id="choices" style="max-height:35vh;overflow:auto;margin:.8em 0"></div><label>우리만의 질문 <span class="low">한 줄에 하나씩, 최대 30개</span><textarea name="extra" rows="2" maxlength="1300" placeholder="우리 집에서 제일 좋아하는 자리는?"></textarea></label></details></form>'
 }
 function initSetup(){
  const f=$('setup');if(!f)return
- function choices(ids){$('choices').innerHTML=all.map((k,i)=>'<label style="display:block;padding:.48em 0"><input style="width:20px;height:20px;vertical-align:middle" type="checkbox" value="'+k+'" name="pick" '+(ids.includes(k)?'checked':'')+'> '+(i+1)+'. '+esc(q(k)[2])+'</label>').join('')}
- choices(g.list?.length?g.list:short)
- f.course.onchange=()=>choices(f.course.value==='all'?all:short)
+ const count=()=>{const n=f.querySelectorAll('[name=pick]:checked').length+f.extra.value.split('\n').filter(x=>x.trim()).length;$('picked').textContent=n+'문항 · 약 '+spent(n)}
+ function choices(ids){
+  let last=-1
+  $('choices').innerHTML=all.map(k=>{const s=q(k)[0],head=s===last?'':'<b class="pickHead">PART '+(s+1)+'. '+esc(sections[s])+'</b>';last=s;return head+'<label style="display:block;padding:.48em 0"><input style="width:20px;height:20px;vertical-align:middle" type="checkbox" value="'+k+'" name="pick" '+(ids.includes(k)?'checked':'')+'> '+esc(q(k)[2])+'</label>'}).join('');count()
+ }
+ choices(courses.best)
+ f.course.onchange=()=>{if(courses[f.course.value])choices(courses[f.course.value])}
+ $('choices').onchange=()=>{f.course.value='custom';count()}
+ f.extra.oninput=count
  f.onsubmit=e=>{e.preventDefault();const data=new FormData(f),ns=[data.get('n0').trim()||g.names[0],data.get('n1').trim()||g.names[1]],custom=data.get('extra').split('\n').map(x=>x.trim()).filter(Boolean)
  if(!ns[0]||!ns[1]||ns[0]===ns[1])return notify('두 사람의 이름을 다르게 입력해 주세요.')
  if(custom.length>30||custom.some(s=>s.length>90))return notify('추가 질문은 30개까지, 각 90자 이내로 적어 주세요.')
- const list=data.getAll('pick').concat(custom.map((_,i)=>'c'+i))
- if(!list.length)return notify('질문을 한 개 이상 골라 주세요.')
+ const picks=data.getAll('pick').concat(custom.map((_,i)=>'c'+i)),list=[]
+ picks.forEach((k,i)=>{const s=q(k)[0];if(!i||q(picks[i-1])[0]!==s)list.push('p'+s);list.push(k)})
+ if(!picks.length)return notify('질문을 한 개 이상 골라 주세요.')
  send('setup',{names:ns,list,custom})}
 }
-function progress(){return '<div class="bar">'+g.list.map((x,i)=>'<i class="'+(i===g.i?'curr':g.r[x]&&g.r[x].phase!=='ask'?'done':'')+'"></i>').join('')+'</div>'}
+function progress(){return '<div class="bar">'+onlyQuestions().map(x=>'<i class="'+(x===id()?'curr':g.r[x]&&g.r[x].phase!=='ask'?'done':'')+'"></i>').join('')+'</div>'}
+const envelope='<svg class="envelope" viewBox="0 0 200 140" aria-hidden="true"><g stroke="#12100e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="12" width="180" height="118" rx="5" fill="#fff5cc"/><path d="M13 125L78 72M187 125L122 72M12 16L100 88L188 16" fill="none"/><path d="M100 108C68 88 66 66 82 62Q94 60 100 73Q106 60 118 62C134 66 132 88 100 108Z" fill="#e03828"/></g></svg>'
+let ribbons=0
+function ribbon(t){ // t is plain text
+ const u=Math.max(2,[...t].reduce((n,c)=>n+(/[ -~]/.test(c)?.58:1),0)),b=Math.round(Math.min(330,Math.max(168,u*31+56))),f=Math.min(31,(b-38)/u).toFixed(1),l=46,r=l+b,w=b+92,m=w/2,n='rb'+(++ribbons)
+ const side='<path d="M'+(l+2)+' 40Q24 43 4 54L20 72L9 95Q44 85 '+(l+27)+' 91L'+(l+27)+' 66Z" fill="#b5281b"/><path d="M'+(l+2)+' 77L'+(l+27)+' 91V66Z" fill="#f2806c"/>'
+ return '<svg class="ribbon" style="--w:'+(w/100).toFixed(2)+'" viewBox="0 0 '+w+' 100" role="img" aria-label="'+esc(t)+'"><g stroke="#6f150e" stroke-width="2.6" stroke-linejoin="round">'+side+'<g transform="matrix(-1 0 0 1 '+w+' 0)">'+side+'</g><path d="M'+l+' 23Q'+m+' -11 '+r+' 23L'+(r-2)+' 77Q'+m+' 45 '+(l+2)+' 77Z" fill="#dc3624"/></g><g fill="none" stroke="#fff2d7" stroke-width="1.6" opacity=".75"><path d="M'+(l+6)+' 27Q'+m+' -5 '+(r-6)+' 27"/><path d="M'+(l+7)+' 69Q'+m+' 39 '+(r-7)+' 69"/></g><path id="'+n+'" d="M'+l+' 59Q'+m+' 27 '+r+' 59" fill="none"/><text fill="#fff7e6" font-size="'+f+'" font-weight="900" text-anchor="middle"><textPath href="#'+n+'" startOffset="50%">'+esc(t)+'</textPath></text></svg>'
+}
 function revealCard(r,i,k){
- let a=r.a[i],quiz=q(k)[1]==='quiz',won=r.win===3||r.win===i+1
- return '<div class="card p'+i+(won?' winner':'')+'"><span class="chip">'+(won?'★ 수상　':'')+names()[i]+'</span>'+(a.photo?'<img class="photo" alt="선택한 사진" src="'+esc(a.photo)+'">':'')+'<h2 class="answer" style="'+(a.text.length>48?'font-size:1.15em':'')+'">'+esc(a.text)+'</h2>'+(a.note?'<p class="note">'+(quiz?'상대가 고를 답은 '+esc(a.note)+(a.note===r.a[1-i].text?'　✓ 정답':'　✕'):esc(a.note))+'</p>':'')+'</div>'
+ const a=r.a[i],kind=q(k)[1],won=r.win===3||r.win===i+1,to=kind==='gift'||kind==='letter'
+ const chip=ribbon((won?'★ ':'')+g.names[i]+(to?' → '+g.names[1-i]:''))
+ if(kind==='letter')return '<div class="card p'+i+'">'+chip+envelope+'<h2 class="answer" style="font-size:1.25em">봉인 완료</h2><p class="note">2027년 12월 31일에 열어요</p></div>'
+ const hit=kind==='guess'&&alike(a.note,r.a[1-i].text)
+ return '<div class="card p'+i+(won?' winner':'')+'">'+chip+(a.photo?'<img class="photo" alt="선택한 사진" src="'+esc(a.photo)+'">':'')+'<h2 class="answer'+(kind==='top'?' list':'')+'" style="'+(a.text.length>48&&kind!=='top'?'font-size:1.15em':'')+'">'+esc(a.text)+'</h2>'+(a.note?'<p class="note">'+(kind==='guess'?names()[1-i]+'의 답 예상: '+esc(a.note)+(hit?'　✓ 통했어요':''):esc(a.note))+'</p>':'')+'</div>'
 }
 function cards(r,k=id()){return '<div class="pair">'+[0,1].map(i=>revealCard(r,i,k)).join('')+'</div>'}
 function statusCards(r){
@@ -11940,16 +12032,31 @@ function result(r,k=id()){
  if(r.phase==='win')return '★ '+(r.win===3?'공동 수상!':esc(r.a[r.win-1].text)+' 수상!')
  if(r.phase==='tie')return '1 대 1 동점! 한 번 더 설득해 볼까요?'
  if(q(k)[1]==='point')return r.a[0].text===r.a[1].text?'두 표 모두 '+esc(r.a[0].text)+' 님!':'서로 다른 사람을 골랐어요!'
- if(q(k)[1]==='quiz')return [0,1].filter(i=>r.a[i].note===r.a[1-i].text).length+' / 2 정답'
+ if(q(k)[1]==='guess'){const n=[0,1].filter(i=>alike(r.a[i].note,r.a[1-i].text)).length;return n===2?'둘 다 통했어요!':n?'한 명이 맞혔어요!':'예상과 답을 비교해 보세요!'}
+ if(q(k)[1]==='match')return alike(r.a[0].text,r.a[1].text)?'이심전심! 답이 통했어요!':'서로 다른 답! 이유를 들어볼까요?'
+ if(q(k)[1]==='letter')return '내년 결산식에서 만나요!'
  return ''
 }
 function answerForm(kind,me,r){
- const a=r.a[me]||{text:'',note:'',photo:''},opts=arr=>arr.map(x=>'<option>'+esc(x)+'</option>').join(''),choice=kind==='point'||kind==='quiz',letter=kind==='letter'
+ const a=r.a[me]||{text:'',note:'',photo:''},you=names()[1-me]
  photo=a.photo||''
- let fields=choice?'<label>'+(kind==='point'?'누구를 지목할까요?':'내가 고른 답')+'<select required name="text"><option value="">선택해 주세요</option>'+opts(kind==='point'?g.names:q()[4])+'</select></label>'+(kind==='quiz'?'<label>상대가 고를 것 같은 답<select required name="note"><option value="">선택해 주세요</option>'+opts(q()[4])+'</select></label>':''):'<label>'+(kind==='award'?'나의 후보':letter?'1년 뒤에 다시 읽을 편지':'나의 답')+'<textarea name="text" required maxlength="'+(letter?260:90)+'" rows="'+(letter?6:2)+'" placeholder="'+(letter?'내년의 우리에게…':'여기에 적어 주세요')+'">'+esc(a.text)+'</textarea></label>'+(!letter?'<label>한마디 <span class="low">선택</span><textarea name="note" rows="2" maxlength="140" placeholder="왜 이걸 골랐나요?">'+esc(a.note)+'</textarea></label><label class="attach">＋ 사진 첨부하기 <span class="low">선택</span><input id="file" type="file" accept="image/*" hidden></label><div id="thumb"></div>':'')
- return '<div class="card"><form id="edit">'+fields+'<button class="go" id="submit">'+names()[me]+'의 답 제출하기</button></form></div>'
+ const area=(label,name,max,rows,hint,must=true)=>'<label>'+label+'<textarea name="'+name+'" '+(must?'required ':'')+'maxlength="'+max+'" rows="'+rows+'" placeholder="'+hint+'"></textarea></label>'
+ const extra=area('한마디 <span class="low">선택</span>','note',140,2,'왜 이걸 골랐나요?',false)+'<label class="attach">＋ 사진 첨부하기 <span class="low">선택</span><input id="file" type="file" accept="image/*" hidden></label><div id="thumb"></div>'
+ const big='<label class="photoBox"><svg viewBox="0 0 64 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M4 12H18L23 4H41L46 12H60V48H4Z"/><circle cx="32" cy="29" r="11"/><path d="M50 20H53"/></g></svg><span><b id="photoText">사진 올리기</b><small>앨범에서 고르거나 바로 찍어요</small></span><input id="file" type="file" accept="image/*"></label><div id="thumb"></div>',shot=photoBox(id())
+ let fields
+ if(kind==='pic')fields=big+area('어떤 순간인가요?','text',90,2,'이 사진을 고른 이유')
+ else if(kind==='point')fields='<label>누구를 지목할까요?<select required name="text"><option value="">선택해 주세요</option>'+g.names.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>'
+ else if(kind==='guess')fields=area('나의 답','text',90,2,'여기에 적어 주세요')+(shot?big:'')+area(you+'의 답은 뭘까요?','note',90,2,'상대가 쓸 것 같은 답')
+ else if(kind==='match')fields=area('나의 답','text',90,2,'여기에 적어 주세요')
+ else if(kind==='score')fields='<label>나의 점수 <span class="low">0~100점</span><input name="text" type="number" inputmode="numeric" min="0" max="100" step="1" required placeholder="100점 만점에 몇 점?"></label>'+area('이유','note',140,3,'왜 이 점수를 줬나요?',false)
+ else if(kind==='top')fields='<div class="topList">'+Array.from({length:q()[4]},(_,i)=>'<label><b>'+(i+1)+'</b><input name="item" maxlength="40" '+(i?'':'required ')+'placeholder="'+(i?'':'하나 이상 적어 주세요')+'" aria-label="'+(i+1)+'번째"></label>').join('')+'</div>'
+ else if(kind==='letter')fields=area('1년 뒤의 '+you+'에게','text',260,7,'내년 오늘 이 편지를 읽을 당신에게…')
+ else if(kind==='gift')fields=area(you+'에게','text',140,3,'그 순간을 구체적으로 적어 주세요')+extra
+ else if(shot)fields=area(kind==='award'?'나의 후보':'나의 답','text',90,2,'여기에 적어 주세요')+big+area('한마디 <span class="low">선택</span>','note',140,2,'왜 이걸 골랐나요?',false)
+ else fields=area(kind==='award'?'나의 후보':'나의 답','text',90,2,'여기에 적어 주세요')+extra
+ return '<div class="card"><form id="edit">'+fields+'<button class="go" id="submit">'+(kind==='letter'?'편지 봉인하기':names()[me]+'의 답 제출하기')+'</button></form></div>'
 }
-function thumb(){if($('thumb'))$('thumb').innerHTML=photo?'<div class="stack"><img id="pic" alt="첨부 사진" class="photo" src="'+esc(photo)+'">'+btn('사진 빼기','remove','small')+'</div>':''}
+function thumb(){if($('photoText'))$('photoText').textContent=photo?'다른 사진으로 바꾸기':'사진 올리기';if($('thumb'))$('thumb').innerHTML=photo?'<div class="stack"><img id="pic" alt="첨부 사진" class="photo" src="'+esc(photo)+'">'+btn('사진 빼기','remove','small')+'</div>':''}
 function initForm(){
  const f=$('edit');if(!f)return
  thumb()
@@ -11967,16 +12074,17 @@ function initForm(){
    photo=encoded;thumb()
   }catch{notify('사진을 읽지 못했어요. JPG나 화면 캡처로 다시 시도해 주세요.')}finally{URL.revokeObjectURL(url);loading=false;f.querySelector('button.go').disabled=false;this.value=''}
  }
- f.onsubmit=e=>{e.preventDefault();if(loading)return;const data=new FormData(f),text=data.get('text').trim();if(!text)return notify('답을 입력해 주세요.');send('answer',{a:{text,note:(data.get('note')||'').trim(),photo}})}
+ f.onsubmit=e=>{e.preventDefault();if(loading)return;const data=new FormData(f),kind=q()[1],text=kind==='top'?data.getAll('item').map(x=>x.trim()).filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n'):data.get('text').trim()+(kind==='score'?'점':'');if(!text)return notify('답을 입력해 주세요.');send('answer',{a:{text,note:(data.get('note')||'').trim(),photo}})}
 }
+const timerLabel=()=>q()[1]==='pic'?'1분 타이머':'30초 타이머'
 function controls(r,kind){
  let out='',list=g.list,done=r.a.every(Boolean),vote=r.v.every(Boolean)
  
  if(r.phase==='show'&&kind==='award')out+=btn('투표 시작','ballot','go')+btn('같은 후보 · 공동 수상','both')
  
  if(r.phase==='tie')out+=btn('재투표','ballot','go')+btn('공동 수상','both')+btn('행운의 추첨','random','yes')
- if(r.phase==='win'||r.phase==='show'&&kind!=='award')out+=btn(g.i===list.length-1?'결산 리포트 보기　→':'다음 질문　→','next','go')
- if(['ask','tie','show'].includes(r.phase))out+=btn(g.until>Date.now()+offset?'타이머 취소':'30초 타이머','timer','small')
+ if(r.phase==='win'||r.phase==='show'&&kind!=='award')out+=btn(g.i===list.length-1?'결산 리포트 보기　→':isPart(list[g.i+1])?'다음 파트　→':'다음 질문　→','next','go')
+ if(['ask','tie','show'].includes(r.phase))out+=btn(g.until>Date.now()+offset?'타이머 취소':timerLabel(),'timer','small')
  if(r.phase!=='win'&&(r.phase!=='show'||kind==='award'))out+=btn('건너뛰기','skip','small')
  return '<div class="actions">'+out+'</div>'
 }
@@ -11995,12 +12103,20 @@ function stage(){
  return '<main class="main">'+progress()+'<div class="stage">'+titleHtml+(ask||vote?'<p class="low">'+(vote?'올해의 수상작에 한 표를 던져 주세요.':esc(desc))+'</p>':'')+out+'</div></main>'
 }
 function book(){
- const ks=g.list.filter(k=>g.r[k]&&g.r[k].phase!=='ask'),quiz=ks.filter(k=>q(k)[1]==='quiz')
- return '<main class="main"><div class="book stack"><span class="stamp">2026　'+wordmark+'</span><h1>'+names().join(' &amp; ')+'의 연말결산</h1><p>공개한 질문 '+ks.length+'개　·　수상 부문 '+ks.filter(k=>g.r[k].win).length+'개</p>'+(quiz.length?'<p>서로 맞히기　'+names().map((n,i)=>n+' '+quiz.filter(k=>g.r[k].a[i].note===g.r[k].a[1-i].text).length+' / '+quiz.length).join('　')+'</p>':'')+'<div class="actions">'+btn('인쇄 · PDF 저장','print','go')+(role?btn('목차로 돌아가기','menu'):'')+'</div><p class="noprint low">인쇄 창에서 PDF로 저장을 선택하세요. 미공개 답변은 제외돼요.</p></div><div class="book">'+ks.map(k=>'<section><p class="eyebrow">'+sections[q(k)[0]]+'</p><h2 style="margin-top:.4em">'+esc(q(k)[2])+'</h2>'+cards(g.r[k],k)+'<div class="result">'+result(g.r[k],k)+'</div></section>').join('')+'</div><h2>우리, 내년에도 같이 하자!</h2></main>'
+ const ks=g.list.filter(k=>g.r[k]&&g.r[k].phase!=='ask'),quiz=ks.filter(k=>q(k)[1]==='guess'),sealed=ks.some(k=>q(k)[0]===7)
+ return '<main class="main"><div class="book stack"><span class="stamp">2026　'+wordmark+'</span><h1>'+names().join(' &amp; ')+'의 연말결산</h1><p>공개한 질문 '+ks.length+'개　·　수상 부문 '+ks.filter(k=>g.r[k].win).length+'개</p>'+(quiz.length?'<p>서로 맞히기　'+names().map((n,i)=>n+' '+quiz.filter(k=>alike(g.r[k].a[i].note,g.r[k].a[1-i].text)).length+' / '+quiz.length).join('　')+'</p>':'')+'<div class="actions">'+btn('인쇄 · PDF 저장','print','go')+(sealed?btn('봉인 편지 · 예언 저장','seal','yes'):'')+(role?btn('목차로 돌아가기','menu'):'')+'</div><p class="noprint low">인쇄 창에서 PDF로 저장을 선택하세요. 미공개 답변은 제외돼요.'+(sealed?'<br>봉인한 편지는 PDF에 나오지 않아요. 편지와 예언은 꼭 따로 저장해 두세요.':'')+'</p></div><div class="book">'+ks.map(k=>'<section><p class="eyebrow">'+sections[q(k)[0]]+'</p><h2 style="margin-top:.4em">'+esc(q(k)[2])+'</h2>'+cards(g.r[k],k)+'<div class="result">'+result(g.r[k],k)+'</div></section>').join('')+'</div><h2>우리, 내년에도 같이 하자!</h2></main>'
 }
 function modal(title,s){$('layer').innerHTML='<div class="sheet"><div class="spread"><h3>'+title+'</h3>'+btn('닫기','close','small')+'</div><div style="margin-top:1.2em">'+s+'</div></div>'}
+function saveSealed(){
+ const ks=g.list.filter(k=>q(k)[0]===7&&g.r[k]&&g.r[k].phase!=='ask'),pick=l=>ks.filter(k=>(q(k)[1]==='letter')===l)
+ const open=(t,b)=>'<details><summary>'+t+'</summary>'+b+'</details>'
+ const body=pick(true).map(k=>[0,1].map(i=>open('✉ '+names()[i]+' → '+names()[1-i],'<p>'+esc(g.r[k].a[i].text)+'</p>')).join('')).join('')+(pick(false).length?open('✦ 우리가 했던 예언',pick(false).map(k=>'<h3>'+esc(q(k)[2])+'</h3>'+[0,1].map(i=>'<p><b>'+names()[i]+'</b>　'+esc(g.r[k].a[i].text)+(g.r[k].a[i].note?'<br>'+esc(g.r[k].a[i].note):'')+'</p>').join('')).join('')):'')
+ const page='<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027년 12월 31일에 열기</title><style>body{margin:0;background:#6a4a8c;color:#4b2f6b;font:600 18px/1.7 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:560px;margin:7vh auto;width:88%;background:#fff7e5;border:3px solid #4b2f6b;box-shadow:-9px 9px #ffb9c0;padding:1.6em;box-sizing:border-box}h1{font-size:1.45em;line-height:1.35;text-align:center}h3{margin:1.4em 0 .2em}details{border:2px solid #4b2f6b;margin:1em 0;padding:.8em 1em;background:#ffd461}summary{cursor:pointer;font-weight:900;font-size:1.1em}p{white-space:pre-wrap;margin:.5em 0}</style><main><h1>2027년 12월 31일에<br>함께 열어 주세요</h1><p style="text-align:center">2026년의 우리가 봉인했어요.<br>아직 그날이 아니라면 살짝 닫아 두기!</p>'+body+'</main></html>'
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([page],{type:'text/html'}))
+ a.href=u;a.download='OurYear-2027년12월31일에-열기.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)
+}
 function menu(){
- modal('오늘의 목차','<div class="stack">'+g.list.map((k,i)=>btn((i===g.i?'▶ ':g.r[k]&&g.r[k].phase!=='ask'?'✓ ':'')+(i+1)+'. '+esc(q(k)[2]),'jump'+i,'w '+(i===g.i?'yes':''))).join('')+btn('지금까지의 결산 리포트','end','go w')+(g.i>=0?btn('이 질문만 초기화','redo','small'):'')+btn('메인으로 돌아가기','home','small')+btn('전체 초기화','new','small reset')+'</div>')
+ modal('오늘의 목차','<div class="stack">'+g.list.map((k,i)=>isPart(k)?btn('PART '+(+k[1]+1)+'. '+esc(q(k)[2]),'jump'+i,'w ink'):btn((i===g.i?'▶ ':g.r[k]&&g.r[k].phase!=='ask'?'✓ ':'')+esc(q(k)[2]),'jump'+i,'w '+(i===g.i?'yes':''))).join('')+btn('지금까지의 결산 리포트','end','go w')+(g.i>=0?btn('이 질문만 초기화','redo','small'):'')+btn('메인으로 돌아가기','home','small')+btn('전체 초기화','new','small reset')+'</div>')
 }
 function pop(){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
@@ -12043,13 +12159,14 @@ function frame(content,cls=''){
  window.scrollTo(0,0)
 }
 function mainScreen(){
+ if(partCover())removeCalendar()
  pane='main';$('layer').innerHTML='';notify('');stopScan()
  const paused=!!(g&&g.i!==-1&&g.home)
  const other=role&&!direct&&!mode
  let cards=modeCard('tv','발표 모드','TV로 보고 각자 폰으로 답해요.',tvIcon)+modeCard('duo','간략 모드','휴대폰 두 대로 즐겨요.',phoneIcon)
  let foot=direct?btn(scanIcon+'방 참여하기','join','go'):btn('전체 화면','full','go')
  if(paused||g?.home&&(role||direct)){
-  cards='<div class="return"><span class="eyebrow">'+wordmark+'　2026</span><h2>'+(g.i===-2?'결산 리포트':g.i>=0?(g.i+1)+' / '+g.list.length+'번째 질문':'우리의 대기실')+'</h2>'+(g.i>=0?'<p>'+esc(q()[2])+'</p>':'')+btn('이어서 진행하기　→','resume','go w')+btn('전체 초기화','new','reset')+'</div>'
+  cards='<div class="return"><span class="eyebrow">'+wordmark+'　2026</span><h2>'+(g.i===-2?'결산 리포트':g.i>=0?(isPart(id())?'PART '+(+id()[1]+1):(onlyQuestions().indexOf(id())+1)+' / '+onlyQuestions().length+'번째 질문'):'우리의 대기실')+'</h2>'+(g.i>=0?'<p>'+esc(q()[2])+'</p>':'')+btn('이어서 진행하기　→','resume','go w')+btn('전체 초기화','new','reset')+'</div>'
   foot='<p class="low">'+(g.i===-1?'두 사람이 입장하면 휴대폰에서 시작해 주세요.':'제출한 답변은 그대로 남아 있어요.')+'</p>'+(!role||direct&&hostSide?btn('초대 QR 보기','qr','small'):'')
  }else if(other){
   cards='<div class="return"><h2>방에 입장했어요</h2><p>큰 화면에서 모드를 선택하면 시작할 수 있어요.</p></div>';foot=''
@@ -12085,12 +12202,14 @@ function render(keep=false){
  document.body.className=role?'mobile':''
  const y=window.scrollY
  const quiet=!role&&mode==='duo'&&g.i!==-1
+ if(!quiet&&g.i>=0&&isPart(id())){showPart(+id()[1]);return}
  const page=quiet?'<main class="main stack">'+titleArt+'<p>간략 모드가 진행 중이에요. PC 실행 창을 열어 두세요.</p></main>':g.i===-1?lobby():g.i===-2?book():stage()
  $('app').innerHTML='<div class="folio">'+header()+page+'</div>'
  initSetup();initForm();clock();tick();updatePresence()
+ if(partCover())openCalendar()
  if(!role&&g.i>=0){
   const panel=document.querySelector('.stage')
-  if(panel&&panel.offsetHeight>innerHeight*.70)panel.classList.add('compact')
+  const fit=()=>{if(panel&&(panel.offsetHeight>innerHeight*.70||!role&&document.documentElement.scrollHeight>innerHeight+1))panel.classList.add('compact')};fit();if(panel)panel.querySelectorAll('img.photo').forEach(x=>x.complete||x.addEventListener('load',fit,{once:true}))
  }
  window.scrollTo(0,keep?y:0)
 }
@@ -12143,7 +12262,7 @@ function clock(){
  const el=$('timer');if(!el||!g)return
  const left=Math.ceil((g.until-Date.now()-offset)/1000)
  el.hidden=!g.until;el.innerHTML=g.until?'<span class="clock">'+(left>0?'남은 시간　'+left+'초':'시간 종료!')+'</span>':''
- const b=document.querySelector('[data-do=timer]');if(b)b.textContent=left>0?'타이머 취소':'30초 타이머'
+ const b=document.querySelector('[data-do=timer]');if(b)b.textContent=left>0?'타이머 취소':timerLabel()
 }
 setInterval(clock,250)
 function apply(d,force=false){
@@ -12154,7 +12273,7 @@ function apply(d,force=false){
  if(d.code)code=d.code
  if(d.game){
   g=d.game;rev=d.rev
-  if(g.i!==-1&&!g.home)removeCalendar()
+  if(g.i!==-1&&!g.home&&!partCover())removeCalendar()
   const same=previous===key()&&pane==='game'&&previousMode===mode
   if(same&&!force&&($('edit')||setupVisible)){clock()}else render(same&&!force)
  }
@@ -12176,7 +12295,7 @@ async function poll(){
 }
 function dbOpen(){return new Promise((ok,fail)=>{
  const req=indexedDB.open('OurYearPhonesV2_1',1);req.onupgradeneeded=()=>req.result.createObjectStore('show')
- req.onerror=()=>fail();req.onsuccess=()=>{db=req.result;const read=db.transaction('show').objectStore('show').get('last');read.onsuccess=()=>ok(read.result);read.onerror=()=>fail()}
+ req.onerror=()=>fail();req.onsuccess=()=>{db=req.result;const read=db.transaction('show').objectStore('show').get('parts');read.onsuccess=()=>ok(read.result);read.onerror=()=>fail()}
 })}
 function scanInit(){
  if(!$('scan'))return
@@ -12225,7 +12344,7 @@ function remember(){
  if(!master)return
  archive=master.i===-1?null:master
  if(!db)return
- try{const tx=db.transaction('show','readwrite');tx.objectStore('show').put(archive,'last');tx.onabort=()=>notify('저장 공간이 부족해요. 리포트를 PDF로 남겨 주세요.')}catch{}
+ try{const tx=db.transaction('show','readwrite');tx.objectStore('show').put(archive,'parts');tx.onabort=()=>notify('저장 공간이 부족해요. 리포트를 PDF로 남겨 주세요.')}catch{}
 }
 function mask(p){
  const copy={...master,r:{}}
@@ -12259,7 +12378,7 @@ function command(c,p){
  case 'home':if(s.i===-1){share(true);return true}s.home=true;break
  case 'resume':s.home=false;break
  case 'setup':
-  if(!online.every(Boolean)||s.i!==-1||!Array.isArray(c.list)||!c.list.length||c.list.length>65||!Array.isArray(c.custom)||!Array.isArray(c.names)||c.names.length!==2||!c.names.every(x=>typeof x==='string'&&x.length<=10)||!c.list.every(x=>typeof x==='string'&&(all.includes(x)||/^c\d+$/.test(x)&&typeof c.custom[+x.slice(1)]==='string')))return false
+  if(!online.every(Boolean)||s.i!==-1||!Array.isArray(c.list)||!c.list.length||c.list.length>120||!Array.isArray(c.custom)||!Array.isArray(c.names)||c.names.length!==2||!c.names.every(x=>typeof x==='string'&&x.length<=10)||!c.list.every(x=>typeof x==='string'&&(all.includes(x)||isPart(x)||/^c\d+$/.test(x)&&typeof c.custom[+x.slice(1)]==='string')))return false
   Object.assign(s,{list:c.list,custom:c.custom,names:c.names,i:0});break
  case 'go':if(!Number.isInteger(c.i)||c.i< -2||c.i>=s.list.length)return false;s.i=c.i;s.until=0;break
  default:
@@ -12271,7 +12390,7 @@ function command(c,p){
   case 'vote':if(r.phase!=='vote'||r.v[idx]||![1,2].includes(c.n))return false;r.v[idx]=c.n;break
   case 'ballot':if(!['show','tie'].includes(r.phase))return false;r.v=[0,0];r.phase='vote';s.until=0;break
   case 'settle':if(!['show','tie'].includes(r.phase)||![1,2,3].includes(c.n))return false;r.win=c.n;r.phase='win';s.until=0;break
-  case 'timer':s.until=c.n?Date.now()+30000:0;break
+  case 'timer':s.until=c.n?Date.now()+(c.n===60?60000:30000):0;break
   case 'redo':delete s.r[k];s.until=0;break
   default:return false
   }
@@ -12379,7 +12498,7 @@ async function route(a){
  if(a==='new'){resetQuestion();return true}
  if(a==='clearAll'){
   closeSheet()
-  if(direct&&!master&&!guest){archive=null;try{db?.transaction('show','readwrite').objectStore('show').delete('last')}catch{};dispose();mainScreen()}
+  if(direct&&!master&&!guest){archive=null;try{db?.transaction('show','readwrite').objectStore('show').delete('parts')}catch{};dispose();mainScreen()}
   else if(direct&&hostSide){master=fresh();remember();share(true)}
   else await send('reset')
   return true
@@ -12419,6 +12538,7 @@ document.addEventListener('click',async e=>{
 
  if(a==='menu'){menu();return}
  if(a==='print'){window.print();return}
+ if(a==='seal'){saveSealed();return}
  if(a==='remove'){photo='';$('file').value='';thumb();return}
  if(a.startsWith('vote'))return send('vote',{n:Number(a.slice(-1))+1})
  if(a.startsWith('jump')){$('layer').innerHTML='';return jump(Number(a.slice(4)))}
@@ -12426,7 +12546,7 @@ document.addEventListener('click',async e=>{
 
  if(a==='next')return jump(g.i+1)
  if(a==='both'||a==='random')return send('settle',{n:a==='both'?3:Math.random()<.5?1:2})
- if(a==='timer')return send('timer',{n:g.until>Date.now()+offset?0:30})
+ if(a==='timer')return send('timer',{n:g.until>Date.now()+offset?0:q()[1]==='pic'?60:30})
 
 
  send(a)
@@ -12455,6 +12575,34 @@ function printTexture(){
  const grain='url('+tile.toDataURL()+')'
  document.documentElement.style.setProperty('--fibres',grain)
  document.querySelector('#calendar .fibres').style.backgroundImage=grain
+}
+// Part pages reuse the opening calendar in other colours. They tear off when the next question arrives.
+function partCover(){const c=$('calendar');return c&&c.dataset.part?c:null}
+function partMarkup(n){
+ const [year,title,note,wall,plate,main,ink]=partPages[n],size=title.length>8?60:title.length>6?74:88
+ let s=startMarkup.replace(/<noscript>[\s\S]*?<\/noscript>/,'').replace(/#(?:(d63424|da3b2c|e03828|d92d21|e63824|dc3624)|00614a|00634c|00664d|075d47|006247|b22f1c)\b/g,(_,red)=>red?main:ink)
+ s=s.replace('<div id="calendar"','<div id="calendar" data-part="'+(n+1)+'" style="--wall:'+wall+';--plate:'+plate+'"')
+ s=s.replace(/aria-label="[^"]*"/,'aria-label="파트 '+(n+1)+', '+esc(sections[n])+(role?' 시작하기':'')+'"')
+ s=s.replace(/<text x="111"[^>]*>DECEMBER<\/text>/,'<text x="111" y="160" textLength="92" lengthAdjust="spacingAndGlyphs">PART '+(n+1)+'</text>')
+ if(year==='2027')s=s.replace('<g id="bigYear">','<path id="bone7" d="M0 1H117V46C97 98 85 162 81 242H32C37 162 50 98 70 44H0Z"/><g id="bigYear">').replace(/#bone6" x="389"/,'#bone7" x="389"')
+ s=s.replace('translate(26 218) scale(1.073 1.295)','translate(26 214) scale(1.073 1.02)').replace('translate(95 237) rotate(-15)','translate(92 230) rotate(-15)').replace('translate(472 522) rotate(13)','translate(534 436) rotate(13) scale(.9)').replace('translate(34 548) scale(.8)','translate(38 492) scale(.8)')
+ s=s.replace(/<text x="300" y="601"[\s\S]*?<\/text>/,'<text x="300" y="566" text-anchor="middle" font-size="'+size+'" fill="'+ink+'" stroke="'+ink+'" stroke-width="2.4" stroke-linejoin="round" style="letter-spacing:-.05em">'+esc(title)+'</text><text x="300" y="613" text-anchor="middle" font-size="24" fill="'+ink+'" style="font-weight:600;letter-spacing:-.3px">'+esc(note)+'</text>')
+ if(!role)s=s.replace(/<text fill="#fff7e6"[\s\S]*?<\/text>/,'<text fill="#fff7e6" text-anchor="middle" font-size="25" x="300" y="679" style="letter-spacing:-1px">휴대폰에서 시작하기를 눌러 주세요</text>').replace(/<g class="hand">[\s\S]*?<\/g>/,'')
+ return s
+}
+function startPart(){
+ const c=partCover();if(!c||c.classList.contains('ripping')||busy||!isPart(id()))return
+ if(role)jump(g.i+1);else notify('휴대폰에서 시작하기를 눌러 주세요.')
+}
+function showPart(n){
+ const c=$('calendar')
+ if(c&&c.dataset.part===String(n+1)&&!c.classList.contains('ripping'))return
+ if(c)removeCalendar()
+ $('app').innerHTML=''
+ document.body.insertAdjacentHTML('afterbegin',partMarkup(n))
+ document.documentElement.classList.add('calendar-open')
+ $('app').setAttribute('inert','');$('app').setAttribute('aria-hidden','true')
+ $('calendar').addEventListener('click',startPart)
 }
 function removeCalendar(){
  const cover=$('calendar')
@@ -12532,7 +12680,7 @@ function openCalendar(){
 try{printTexture()}catch{}
 $('calendar').addEventListener('click',openCalendar)
 document.addEventListener('keydown',e=>{
- if($('calendar')&&['Enter',' ','Select'].includes(e.key)){e.preventDefault();openCalendar()}
+ if($('calendar')&&['Enter',' ','Select'].includes(e.key)){e.preventDefault();if(partCover())startPart();else openCalendar()}
 })
 
 function replayCover(){
