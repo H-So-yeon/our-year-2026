@@ -43,7 +43,7 @@ form{width:100%}.config{width:min(94%,860px);margin:0 auto;display:flex;flex-dir
 summary{cursor:pointer}details p{font-size:.9em;margin:.6em 0}
 #edit{display:flex;flex-direction:column;gap:1em;text-align:left}#edit label{display:block}#edit label input,#edit textarea{margin-top:.4em}
 .attach{display:block;text-align:center;border-style:dashed;padding:.8em;box-shadow:none;background:transparent}
-#pic{max-height:23vh}.w{width:100%}.actions{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:.7em;width:100%;padding-top:.5em}
+.w{width:100%}.actions{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:.7em;width:100%;padding-top:.5em}
 .clock{background:var(--ink);color:white;padding:.32em .72em;display:inline-block;border-radius:40px;font-variant-numeric:tabular-nums}
 #layer:empty,#notice:empty,#fx:empty{display:none}#layer,#fx{position:fixed;inset:0;background:#171f3f99;z-index:8;display:flex;align-items:center;justify-content:center;padding:1em}
 #fx{pointer-events:none;z-index:10;color:var(--sun);font:1000 min(33vw,39vh)/1 Arial;text-shadow:0 8px var(--ink);background:var(--ink)}
@@ -211,6 +211,14 @@ header .iconBtn svg{width:24px;height:24px;display:block}
 #edit .photoBox svg{width:1.9em;flex:none}#edit .photoBox span{display:grid;gap:.1em}#edit .photoBox b{font-size:.88em}#edit .photoBox small{font-size:.75em;font-weight:600}
 #edit .photoBox input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}#edit .photoBox:focus-within{outline:3px solid var(--hot);outline-offset:2px}
 #thumb:empty{display:none}
+.polaroid{--h:25vh;--p:calc(var(--h)*.062);box-sizing:border-box;flex:none;position:relative;display:block;width:min(97%,calc(var(--h)*var(--r) + var(--p)*2));margin:.35em auto .5em;padding:var(--p) var(--p) 0;background:linear-gradient(160deg,#fdfcf8,#f3f0e7);border-radius:2px;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #d8d2c4,1px 2px 1px #0002,4px 9px 18px #2b1a0a47;transform:rotate(-2.2deg)}
+.p1 .polaroid{transform:rotate(1.9deg)}
+.polaroid .photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border:0;border-radius:1px;margin:0;background:#2a2521;filter:sepia(.1) contrast(.97)}
+.polaroid i{display:block;position:relative;aspect-ratio:var(--r);overflow:hidden;border-radius:1px}
+.polaroid i::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #2a252159,inset 0 0 14px #1a0f0640;border-radius:1px;pointer-events:none}
+.polaroid svg{display:block;height:calc(var(--p)*3.6);width:auto;max-width:100%;margin:0 auto;padding:calc(var(--p)*.75) 0;box-sizing:border-box}
+.compact .polaroid{--h:21.5vh}.book .polaroid{--h:190px}.mobile .polaroid{--h:185px;--p:8px}.mobile #thumb .polaroid{--h:210px;--p:13px}.mobile .book .polaroid{--h:170px;--p:8px}
+@media print{.polaroid{--h:150px!important;--p:9px!important;box-shadow:0 0 0 1px #bbb;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .nameTag{display:block;flex:none;height:auto;width:min(100%,calc(var(--w)*3.9em));margin:0 auto;overflow:visible;transform:rotate(-1.6deg);filter:drop-shadow(0 1.5px 1px #0003)}
 .pair .card:has(.nameTag){justify-content:flex-start}
 .p1 .nameTag{transform:rotate(1.4deg)}
@@ -12031,12 +12039,21 @@ function nameTag(t){ // scalloped paper sticker, t is plain text
  const box=(i,s)=>'<rect x="'+(o+i)+'" y="'+(o+i)+'" width="'+(w-i*2)+'" height="'+(y-i*2)+'" '+s+'/>'
  return '<svg class="nameTag" style="--w:'+(W/100).toFixed(2)+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t)+'"><path d="'+d+'" fill="#d9281c" stroke="#fffdf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>'+box(5,'fill="#8f160d" opacity=".45" transform="translate(1.4 1.8)"')+box(5,'fill="#fbf5e6"')+box(8,'fill="none" stroke="#d9281c" stroke-width="1.2"')+'<text x="'+W/2+'" y="'+(H/2+f*.36).toFixed(1)+'" text-anchor="middle" font-size="'+f+'" font-weight="900" fill="#00614a">'+esc(t)+'</text></svg>'
 }
+// The frame follows the photo's own shape, so almost nothing is cropped.
+function shape(src){
+ try{
+  const b=atob(src.slice(23,23+4000)),n=i=>b.charCodeAt(i)*256+b.charCodeAt(i+1)
+  for(let i=2;i+9<b.length&&b.charCodeAt(i)===255;i+=2+n(i+2))if([192,193,194].includes(b.charCodeAt(i+1)))return Math.min(1.25,Math.max(.8,n(i+7)/n(i+5)))||1
+ }catch{}
+ return 1
+}
+const polaroid=(src,alt,id='')=>'<div class="polaroid" style="--r:'+shape(src).toFixed(3)+'"><i><img class="photo"'+id+' alt="'+alt+'" src="'+esc(src)+'"></i><svg viewBox="0 0 118 40" aria-hidden="true"><path d="M8 12C11 4 25 4 23 14C21 22 11 28 6 34C14 31 20 35 28 32M44 8C35 8 31 32 40 33C51 34 54 9 44 8M61 13C65 4 78 6 75 15C73 23 64 28 59 33C67 31 73 35 80 32M106 6C93 11 87 32 97 34C107 34 109 20 100 20C95 20 92 24 91 28" fill="none" stroke="#1d1a17" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
 function revealCard(r,i,k){
  const a=r.a[i],kind=q(k)[1],won=r.win===3||r.win===i+1
  const chip=nameTag((won?'★ ':'')+g.names[i])
  if(kind==='letter')return '<div class="card p'+i+'">'+chip+envelope+'<h2 class="answer" style="font-size:1.25em">봉인 완료</h2><p class="note">2027년 12월 31일에 열어요</p></div>'
  const hit=kind==='guess'&&alike(a.note,r.a[1-i].text)
- return '<div class="card p'+i+(won?' winner':'')+'">'+chip+(a.photo?'<img class="photo" alt="선택한 사진" src="'+esc(a.photo)+'">':'')+'<h2 class="answer'+(kind==='top'?' list':'')+'" style="'+(a.text.length>48&&kind!=='top'?'font-size:1.15em':'')+'">'+esc(a.text)+'</h2>'+(a.note?'<p class="note">'+(kind==='guess'?names()[1-i]+'의 답 예상: '+esc(a.note)+(hit?'　✓ 통했어요':''):esc(a.note))+'</p>':'')+'</div>'
+ return '<div class="card p'+i+(won?' winner':'')+'">'+chip+(a.photo?polaroid(a.photo,'선택한 사진'):'')+'<h2 class="answer'+(kind==='top'?' list':'')+'" style="'+(a.text.length>48&&kind!=='top'?'font-size:1.15em':'')+'">'+esc(a.text)+'</h2>'+(a.note?'<p class="note">'+(kind==='guess'?names()[1-i]+'의 답 예상: '+esc(a.note)+(hit?'　✓ 통했어요':''):esc(a.note))+'</p>':'')+'</div>'
 }
 function cards(r,k=id()){return '<div class="pair">'+[0,1].map(i=>revealCard(r,i,k)).join('')+'</div>'}
 function statusCards(r){
@@ -12070,7 +12087,7 @@ function answerForm(kind,me,r){
  else fields=area(kind==='award'?'나의 후보':'나의 답','text',90,2,'여기에 적어 주세요')+extra
  return '<div class="card"><form id="edit">'+fields+'<button class="go" id="submit">'+(kind==='letter'?'편지 봉인하기':names()[me]+'의 답 제출하기')+'</button></form></div>'
 }
-function thumb(){if($('photoText'))$('photoText').textContent=photo?'다른 사진으로 바꾸기':'사진 올리기';if($('thumb'))$('thumb').innerHTML=photo?'<div class="stack"><img id="pic" alt="첨부 사진" class="photo" src="'+esc(photo)+'">'+btn('사진 빼기','remove','small')+'</div>':''}
+function thumb(){if($('photoText'))$('photoText').textContent=photo?'다른 사진으로 바꾸기':'사진 올리기';if($('thumb'))$('thumb').innerHTML=photo?'<div class="stack">'+polaroid(photo,'첨부 사진',' id="pic"')+btn('사진 빼기','remove','small')+'</div>':''}
 function initForm(){
  const f=$('edit');if(!f)return
  thumb()
