@@ -12098,7 +12098,7 @@ function controls(r,kind){
  
  if(r.phase==='tie')out+=btn('재투표','ballot','go')+btn('공동 수상','both')+btn('행운의 추첨','random','yes')
  if(r.phase==='win'||r.phase==='show'&&kind!=='award')out+=btn(g.i===list.length-1?'결산 리포트 보기　→':isPart(list[g.i+1])?'다음 파트　→':'다음 질문　→','next','go')
- if(['ask','tie','show'].includes(r.phase)&&!(kind==='letter'&&r.phase==='show'))out+=btn(g.until>Date.now()+offset?'타이머 취소':timerLabel(),'timer','small')
+ if(['ask','tie'].includes(r.phase))out+=btn(g.until>Date.now()+offset?'타이머 취소':timerLabel(),'timer','small')
  if(r.phase!=='win'&&(r.phase!=='show'||kind==='award'))out+=btn('건너뛰기','skip','small')
  return '<div class="actions">'+out+'</div>'
 }
