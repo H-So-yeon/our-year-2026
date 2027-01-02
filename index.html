@@ -352,14 +352,20 @@ header .iconBtn svg{width:24px;height:24px;display:block}
 .opt.o0{background-color:#dc3624}.opt.o1{background-color:#1d6a86}
 button.opt:hover:not(:disabled){box-shadow:-7px 7px var(--ink)}button.opt:active{transform:translate(-5px,5px);box-shadow:-2px 2px var(--ink)}
 .opt b{font:400 clamp(28px,5.3vw,102px)/1.15 "OY Rix","OY Square",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;text-shadow:-.05em .05em #0003;word-break:keep-all}
-.opt.dim{opacity:.34;box-shadow:none}.opt.mine{outline:5px solid var(--sun);outline-offset:-12px}
+.opt.dim{opacity:.34;box-shadow:none}.opt b{position:relative}
+/* my pick: sun rays turn behind it while the other one fades back */
+.quick:not(.open) .opt{transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .25s,filter .25s}.quick:not(.open) .opt.dim{opacity:.45;filter:grayscale(1);transform:scale(.94)}
+.opt.mine{position:relative;transform:scale(1.04)}.ray{position:absolute;inset:0;overflow:hidden}.ray::before{content:"";position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax;background:repeating-conic-gradient(#ffd4618c 0 11.25deg,#0000 11.25deg 22.5deg);animation:rayTurn 18s var(--d,0s) linear infinite}
+.opt.o1 .ray::before{background:repeating-conic-gradient(#fff6df66 0 11.25deg,#0000 11.25deg 22.5deg)}
+.opt.flash .ray{animation:rayOpen .36s ease-out}.opt.flash b{animation:rayBump .42s cubic-bezier(.2,.8,.3,1)}
+@keyframes rayTurn{to{transform:rotate(360deg)}}@keyframes rayOpen{from{opacity:0;clip-path:circle(0)}to{clip-path:circle(75%)}}@keyframes rayBump{0%{transform:scale(.8)}50%{transform:scale(1.16)}}
 .opt .who{display:flex;justify-content:center;align-items:center;gap:0;height:clamp(104px,19vh,235px)}
 .palSticker{display:block;height:100%;aspect-ratio:1;transform:rotate(-7deg);margin:0 -.15em}.palSticker.s1{transform:rotate(6deg)}
-.palSticker svg,.palSticker img{display:block;width:100%;height:100%;object-fit:contain;overflow:visible;filter:drop-shadow(2.5px 0 #fffefa) drop-shadow(-2.5px 0 #fffefa) drop-shadow(0 2.5px #fffefa) drop-shadow(0 -2.5px #fffefa) drop-shadow(-2px 4px 2px #0006)}
+.palSticker svg,.palSticker img{display:block;width:100%;height:100%;object-fit:contain;overflow:visible;filter:drop-shadow(1px 0 #fffefa) drop-shadow(-1px 0 #fffefa) drop-shadow(0 1px #fffefa) drop-shadow(0 -1px #fffefa) drop-shadow(-2px 4px 2px #0006)}
 .vs{position:absolute;left:50%;top:50%;width:2.5em;height:2.5em;margin:-1.25em;display:grid;place-items:center;z-index:1;border-radius:50%;background:#fff6df;border:3px solid var(--ink);color:var(--ink);font:400 clamp(17px,1.9vw,36px)/1 "OY Rix","OY Square",Arial,sans-serif;pointer-events:none}
-.quickClock{position:relative;width:clamp(96px,16vh,190px);aspect-ratio:1;margin:-.6vh 0;color:var(--ink)}
+.quickClock{--w:clamp(96px,16vh,190px);position:relative;width:var(--w);flex:none;aspect-ratio:1;margin:-.6vh 0;color:var(--ink)}
 .quickClock svg{width:100%;height:100%;display:block;overflow:visible}.quickClock path{fill:#fff6df;stroke:var(--ink);stroke-width:3.4;stroke-linejoin:round}
-.quickClock b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(46px,8vh,96px)/1 "OY Rix","OY Square",Arial,sans-serif;animation:beat .35s ease-out}.quickClock.word b{font-size:clamp(24px,4vh,48px);animation:none}
+.quickClock b{position:absolute;inset:.055em 0 -.055em;display:grid;place-items:center;font:400 calc(var(--w)*.4)/1 "OY Rix","OY Square",Arial,sans-serif;animation:beat .35s ease-out}.quickClock.word b{font-size:calc(var(--w)*.235);animation:none}
 .quickClock.hurry{color:#fff6df}.quickClock.hurry path{fill:var(--hot)}
 @keyframes beat{from{transform:scale(1.45)}}
 .verdict{font:400 clamp(23px,3.05vw,59px)/1.15 "OY Ghana","OY Square",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);letter-spacing:0}
@@ -367,16 +373,28 @@ button.opt:hover:not(:disabled){box-shadow:-7px 7px var(--ink)}button.opt:active
 .fresh.open .verdict{animation:stampIn .38s .25s cubic-bezier(.2,.8,.3,1) backwards}
 @keyframes stampIn{from{opacity:0;transform:scale(2.1) rotate(-7deg)}}.fresh.open .palSticker{animation:stickOn .3s .12s cubic-bezier(.2,.8,.3,1) backwards}.fresh.open .palSticker.s1{animation-delay:.3s}@keyframes stickOn{from{opacity:0;transform:scale(1.7) rotate(14deg)}}@keyframes tagIn{from{opacity:0;transform:translateY(40%)}}
 .syncBox{position:relative;width:min(40vh,80vw,600px);margin:-1vh 0}.syncHeart{width:100%;height:auto;display:block}
-#syncRate{position:absolute;inset:2% 0 0;display:grid;place-items:center;font:400 min(10vh,20vw,146px)/1 "OY Ghana","OY Square",Arial,sans-serif;color:#fff6df;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;letter-spacing:0}
+#syncRate{position:absolute;inset:10% 0 0;display:grid;place-items:center;font:400 min(8.6vh,17.2vw,126px)/1 "OY Ghana","OY Square",Arial,sans-serif;color:#fff6df;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;letter-spacing:0}
 #syncSay{visibility:hidden}#syncSay.said{visibility:visible;animation:tagIn .35s ease-out}#syncSay .verdict{font-size:clamp(25px,3vw,56px)}#syncSay p{margin:.35em 0 .5em}
 .hearts{display:flex;justify-content:center;flex-wrap:wrap;gap:.35em}.hearts svg{width:clamp(36px,3.3vw,62px);overflow:visible}.hearts svg:nth-child(odd){transform:rotate(-6deg)}.hearts svg:nth-child(3n){transform:rotate(7deg)}
 .hearts path,.quickBook td path{fill:#005b4512;stroke:#005b4566;stroke-width:13;stroke-dasharray:34 24}.hearts .hit path,.quickBook .hit path{fill:#e0142b;stroke:none}.hearts .hit .cast,.quickBook .hit .cast{fill:#2a0b08}
 .quickBook table{width:100%;border-collapse:collapse;text-align:center}.quickBook th,.quickBook td{padding:.5em .35em;border-bottom:1.5px solid #005b4533;vertical-align:middle}.quickBook tr>:first-child{text-align:left}.quickBook tbody tr:last-child td{border-bottom:0}.quickBook td:nth-child(2),.quickBook td:nth-child(3){font-weight:800;white-space:nowrap}.quickBook td:last-child{width:2em}.quickBook td svg{width:1.4em;display:block;margin:auto}
-.mobile .duel{gap:14px}.mobile .opt{min-height:clamp(150px,32vh,250px);box-shadow:-5px 5px var(--ink)}.mobile .opt b{font-size:clamp(25px,8.2vw,40px)}.mobile .vs{font-size:14px}.mobile .verdict{font-size:clamp(20px,5.5vw,32px)}.mobile #syncSay .verdict{font-size:clamp(22px,6.3vw,32px)}.mobile .opt .who{height:clamp(84px,15vh,122px);width:100%}.mobile .opt .palSticker{height:auto;width:min(92%,120px)}.mobile .opt .palSticker:not(:only-child){width:68%;margin:0 -9%;flex:none}.mobile .syncBox{width:min(38vh,80vw)}.mobile .hearts svg{width:clamp(28px,8.4vw,38px)}.mobile #syncRate{font-size:min(10vh,19vw)}
+.mobile .duel{gap:14px}.mobile .opt{min-height:clamp(150px,32vh,250px);box-shadow:-5px 5px var(--ink)}.mobile .opt b{font-size:clamp(25px,8.2vw,40px)}.mobile .vs{font-size:14px}.mobile .verdict{font-size:clamp(20px,5.5vw,32px)}.mobile #syncSay .verdict{font-size:clamp(22px,6.3vw,32px)}.mobile .opt .who{height:clamp(84px,15vh,122px);width:100%}.mobile .opt .palSticker{height:auto;width:min(92%,120px)}.mobile .opt .palSticker:not(:only-child){width:68%;margin:0 -9%;flex:none}.mobile .syncBox{width:min(38vh,80vw)}.mobile .hearts svg{width:clamp(28px,8.4vw,38px)}.mobile #syncRate{font-size:min(8.6vh,16.4vw)}
 .mobile .quickBook table{font-size:.86em}.mobile .quickBook td:nth-child(2),.mobile .quickBook td:nth-child(3){white-space:normal;width:24%}
+.mobile .quickClock{--w:min(25vw,15vh,108px)}
+@media(max-height:700px){.mobile .quick:not(.open) .opt{min-height:132px}.mobile .quick:not(.open){gap:1.4vh}}
+/* the check sticker on the TV */
+.checked{position:relative;display:block;width:min(100%,24vh,210px);margin:0 auto}.card.wait .checked>svg{display:block;width:100%}
+.card.wait .checked>.okay{position:absolute;right:-4%;top:-3%;width:42%;height:auto;max-width:none;overflow:visible;transform:rotate(-8deg);filter:drop-shadow(-2px 3px 0 #0003)}.okay path{fill:var(--hot);stroke:#fffefa;stroke-width:5;stroke-linejoin:round}.okay .tick{fill:none;stroke:#fffefa;stroke-width:10;stroke-linecap:round}
+.checked.land .okay{animation:stampOk .32s .08s cubic-bezier(.2,.8,.3,1) backwards}@keyframes stampOk{from{opacity:0;transform:scale(2.6) rotate(-34deg)}}
+.stage .wait .chip.done{background:var(--hot)}
 /* who is still writing and who is done: a plain green box */
 .stage .chip{background:var(--ink);color:#fff;border:0;padding:.36em .85em}
-@media (prefers-reduced-motion:reduce){.fresh.open .verdict,.fresh.open .palSticker,.quickClock b,#syncSay.said{animation:none}}
+/* the last photo of the year, one for both */
+.snap .polaroid{--h:28vh}.mobile .snap .polaroid{--h:min(44vh,300px)}.book .snap .polaroid,.mobile .book .snap .polaroid{--h:240px}
+#edit .album{text-align:center;font-size:.8em;text-decoration:underline;text-underline-offset:.25em;position:relative;padding:.35em}#edit .album input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}#edit .album:focus-within{outline:3px solid var(--hot)}
+/* the cover before answers open: one line, or a smaller 공개! in the quiz */
+#fx{padding:0}#fx .say,#fx .go{white-space:nowrap}#fx .say{font-size:min(8.2vw,10.5vh);font-weight:800;line-height:1.25;letter-spacing:-.03em;text-shadow:-.05em .05em #e93d28}#fx .go{font-size:min(17vw,19vh);font-weight:800;text-shadow:-.04em .04em #e93d28}
+@media (prefers-reduced-motion:reduce){.fresh.open .verdict,.fresh.open .palSticker,.quickClock b,#syncSay.said,.okay,.ray,.ray::before,.opt b{animation:none!important}}
 .nameTag{display:block;flex:none;height:auto;width:min(100%,calc(var(--w)*3.9em));margin:0 auto;overflow:visible;transform:rotate(-1.6deg);filter:drop-shadow(0 1.5px 1px #0003)}
 .pair .card:has(.nameTag){justify-content:flex-start}
 .p1 .nameTag{transform:rotate(1.4deg)}
@@ -12057,7 +12075,7 @@ const partPages=[
  ['2026','우리만의 질문','직접 만든 질문에 답해 주세요','#ffd461','#dc3624','#00664d','#cf3120'],
  ['2026','둘 중 누구?','셋을 세고 동시에 지목해 주세요','#f2c14e','#1d6a86','#c4432b','#1d5a72']
 ]
-const kinds={text:'동시 공개',pic:'사진 한 장',award:'후보 등록 · 투표',rank:'후보 5개 · TOP 3',joint:'상의해서 함께 정하기',point:'손가락 지목',guess:'서로 맞히기',match:'이심전심',quick:'5초 퀴즈',sync:'결과 발표',gift:'서로에게',top:'목록 채우기',score:'100점 만점',letter:'봉인 편지'}
+const kinds={text:'동시 공개',pic:'사진 한 장',award:'후보 등록 · 투표',rank:'후보 5개 · TOP 3',joint:'상의해서 함께 정하기',snap:'지금 사진 한 장',point:'손가락 지목',guess:'서로 맞히기',match:'이심전심',quick:'5초 퀴즈',sync:'결과 발표',gift:'서로에게',top:'목록 채우기',score:'100점 만점',letter:'봉인 편지'}
 const questions=[
  [0,'text','올해를 한 단어로 표현한다면?','각자 생각한 답을 적어 주세요. 동시에 공개돼요.'],
  [0,'top','2026년 주요 사건 TOP 5','각자 떠오르는 사건을 적고, 공개한 뒤 함께 타임라인을 완성해 주세요.',5],
@@ -12144,7 +12162,7 @@ const questions=[
  [9,'point','올해 애정 표현을 더 많이 한 사람은?','셋을 세고 둘 중 한 명을 동시에 골라 주세요.'],
  [4,'guess','지금 제일 먹고 싶은 음식은?','내 답을 적고, 상대가 쓸 답도 맞혀 보세요.'],
  [4,'guess','내일 하루 쉰다면 제일 하고 싶은 것은?','내 답을 적고, 상대가 쓸 답도 맞혀 보세요.'],
- [6,'joint','내년의 부부 공동 목표 3가지','먼저 둘이 충분히 상의해 주세요. 정해지면 한 명만 대표로 적어 주세요.',3],
+ [6,'joint','내년의 부부 공동 목표 3가지','먼저 둘이 충분히 상의 후 한명만 대표로 적어주세요',3],
  // 이심전심 quiz, 85 to 93, then the page with the couple's sync rate
  [4,'quick','올해 우리의 주말은?','',['집콕','외출']],
  [4,'quick','올해 더 기억에 남는 것은?','',['맛있는 것','좋은 곳']],
@@ -12175,7 +12193,8 @@ const questions=[
  [4,'quick','지금 우리에게 더 급한 것은?','',['운동','휴식']],
  [4,'quick','내년 첫 여행은?','',['국내','해외']],
  [0,'text','올해의 도파민','올해 나를 가장 신나게 한 것을 적어 주세요. 동시에 공개돼요.'],
- [0,'text','올해의 사건사고','올해 우리에게 있었던 가장 큰 소동을 적어 주세요. 동시에 공개돼요.']
+ [0,'text','올해의 사건사고','올해 우리에게 있었던 가장 큰 소동을 적어 주세요. 동시에 공개돼요.'],
+ [6,'snap','올해 마지막 우리!','지금 바로 둘이 꼭 붙어서 한 장 찍어 주세요. 한명만 대표로 올려주세요']
 ]
 const all=questions.map((_,i)=>String(i))
 // The two courses. 'who' and 'quiz' stand for a draw: every must question plus some of the others.
@@ -12183,8 +12202,8 @@ const all=questions.map((_,i)=>String(i))
 // To bring one back, put its number where it should appear, for example
 // 66 (올해의 음식, TOP 3) right before 67, or 74 (배달), 80 (물건을 잃어버린 사람) or 90 (신혼여행) in an 'also' list.
 const coursePlan={
- short:[0,2,65,7,11,67,70,72,'who','quiz',46,49,84,64],
- best:[0,2,113,114,3,65,5,7,11,9,67,68,69,70,71,72,'who','quiz',42,46,49,50,84,52,57,64]
+ short:[0,2,65,7,11,67,70,72,'who','quiz',46,49,84,64,115],
+ best:[0,2,113,114,3,65,5,7,11,9,67,68,69,70,71,72,'who','quiz',42,46,49,50,84,52,57,64,115]
 }
 const draws={
  who:{must:[73,76,78,81],also:[75,77,79,95,96,97,98,99,100,101,102,103,104],extra:{short:1,best:4}},
@@ -12378,10 +12397,10 @@ function initRank(f){
  }
  f.onchange=e=>e.target.closest('fieldset')?.classList.remove('miss')
 }
-// Candidates that missed the top three can still win one of the smaller awards.
+// Every candidate, the TOP 3 included, can also win one of the smaller awards. What was a waste is not on that list.
 function leftovers(k){
- const rk=q(k)[1]==='award'&&g.list.find(x=>!isPart(x)&&isRank(x)&&q(x)[0]===q(k)[0]),r=rk&&g.r[rk]
- return r?.phase==='win'?r.order.slice(3).map(n=>cands(r)[n].t):[]
+ const rk=q(k)[1]==='award'&&q(k)[2]!=='올해의 호구상'&&g.list.find(x=>!isPart(x)&&isRank(x)&&q(x)[0]===q(k)[0]),r=rk&&g.r[rk]
+ return r?.phase==='win'?r.order.map(n=>cands(r)[n].t):[]
 }
 // Opening for a fresh TOP 3: curtain with the title, spotlight, reveal, applause. Times in milliseconds.
 const SHOW={fade:1100,drum:1250,open:1500,pop:3000,second:4050,third:4650,hands:5060,leave:6800,lights:7150,end:7780}
@@ -12548,11 +12567,13 @@ function startOpening(fresh){ // also called after every redraw, so the show car
  opening={key:prevKey,t0,sound,layers,moves,draw,raf:0};loop()
 }
 addEventListener('resize',()=>{if(opening)startOpening(false)})
-function cards(r,k=id()){if(isRank(k))return rankView(r);if(q(k)[1]==='joint')return '<div class="card joint winner">'+nameTag('우리 부부')+'<h2 class="answer list">'+esc(r.a[0].text)+'</h2></div>';return '<div class="pair">'+[0,1].map(i=>revealCard(r,i,k)).join('')+'</div>'}
+const together=k=>['joint','snap'].includes(q(k)[1])
+function cards(r,k=id()){if(isRank(k))return rankView(r);if(q(k)[1]==='snap'){const a=r.a.find(x=>x.photo)||r.a[0];return '<div class="card joint snap winner">'+nameTag('우리 부부')+(a.photo?polaroid(a.photo,'올해 마지막 우리'):'')+(a.text?'<h2 class="answer">'+esc(a.text)+'</h2>':'')+'</div>'}if(q(k)[1]==='joint')return '<div class="card joint winner">'+nameTag('우리 부부')+'<h2 class="answer list">'+esc(r.a[0].text)+'</h2></div>';return '<div class="pair">'+[0,1].map(i=>revealCard(r,i,k)).join('')+'</div>'}
 const caution='<svg viewBox="0 0 36 34" aria-hidden="true"><path d="M18 4L33 30H3Z" fill="#ffc42e" stroke="#d9281c" stroke-width="3.2" stroke-linejoin="round"/><path d="M18 13V20.500M18 25V25.200" stroke="#d9281c" stroke-width="3.4" stroke-linecap="round"/></svg>'
 function statusCards(r){
+ if(q()[1]==='snap')return '<div class="card wait joint"><div class="row">'+pal(0)+pal(1)+'</div><h2>하나, 둘, 셋, 찰칵!</h2><p>한 사람의 휴대폰으로 지금 찍어 주세요.</p></div>'
  if(q()[1]==='joint')return '<div class="card wait joint"><div class="row">'+pal(0)+pal(1)+'</div><h2>함께 상의하는 시간</h2><p>다 정했으면 한 사람의 휴대폰에만 적어 주세요.</p></div>'
- return '<div class="pair">'+names().map((n,i)=>'<div class="card p'+i+' wait">'+pal(i)+'<h2>'+n+'</h2><span class="chip">'+(r.a[i]?'✓ 제출 완료':'작성 중…')+'</span></div>').join('')+'</div>'
+ return '<div class="pair">'+names().map((n,i)=>'<div class="card p'+i+' wait">'+checked(i,!!r.a[i])+'<h2>'+n+'</h2><span class="chip'+(r.a[i]?' done':'')+'">'+(r.a[i]?'제출 완료':'작성 중…')+'</span></div>').join('')+'</div>'
 }
 function result(r,k=id()){
  if(isRank(k))return r.phase==='show'?'후보 '+cands(r).length+'개! 이제 점수를 매겨 볼까요?':r.phase==='tie'?'동점이에요! 결선에서 순위를 가려요.':r.phase==='win'&&r.draw?'결선도 동점이라 행운의 추첨으로 정했어요!':''
@@ -12572,7 +12593,8 @@ function answerForm(kind,me,r){
  const extra=area('한마디 <span class="low">선택</span>','note',140,2,'왜 이걸 골랐나요?',false)+'<label class="attach">＋ 사진 첨부하기 <span class="low">선택</span><input id="file" type="file" accept="image/*" hidden></label><div id="thumb"></div>'
  const big='<label class="photoBox"><svg viewBox="0 0 64 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M4 12H18L23 4H41L46 12H60V48H4Z"/><circle cx="32" cy="29" r="11"/><path d="M50 20H53"/></g></svg><span><b id="photoText">사진 올리기</b><small>앨범에서 고르거나 바로 찍어 주세요</small></span><input id="file" type="file" accept="image/*"></label><div id="thumb"></div>',shot=photoBox(id())
  let fields
- if(kind==='pic')fields=big+area('어떤 순간인가요?','text',90,2,'이 사진을 고른 이유')
+ if(kind==='snap')fields=big.replace('사진 올리기','지금 사진 찍기').replace('앨범에서 고르거나 바로 찍어 주세요','누르면 카메라가 열려요').replace('accept="image/*"','accept="image/*" capture="user"')+'<label class="album">이미 찍었다면 앨범에서 고르기<input type="file" accept="image/*"></label>'+area('지금 우리의 한마디 <span class="low">선택</span>','text',60,2,'올해를 보내며 한마디',false)
+ else if(kind==='pic')fields=big+area('어떤 순간인가요?','text',90,2,'이 사진을 고른 이유')
  else if(kind==='point')fields='<label>누구를 지목할까요?<select required name="text"><option value="">선택해 주세요</option>'+g.names.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>'
  else if(kind==='guess')fields=area('나의 답','text',90,2,'여기에 적어 주세요')+(shot?big:'')+area(you+'의 답은 뭘까요?','note',90,2,'상대가 쓸 것 같은 답')
  else if(kind==='match')fields=area('나의 답','text',90,2,'여기에 적어 주세요')
@@ -12581,8 +12603,8 @@ function answerForm(kind,me,r){
  else if(kind==='letter')fields=area('1년 뒤의 '+you+'에게','text',260,7,'내년 오늘 이 편지를 읽을 당신에게…')
  else if(kind==='gift')fields=area(you+'에게','text',140,3,'그 순간을 구체적으로 적어 주세요')+extra
  else if(shot)fields=area(kind==='award'?'나의 후보':'나의 답','text',90,2,'여기에 적어 주세요')+big+area('한마디 <span class="low">선택</span>','note',140,2,'왜 이걸 골랐나요?',false)
- else fields=area(kind==='award'?'나의 후보':'나의 답','text',90,2,'여기에 적어 주세요')+(left.length?'<div class="leftover"><span class="low">TOP 3를 놓친 후보에서 고르기</span><div class="row">'+left.map((x,i)=>btn(esc(x),'left'+i,'small')).join('')+'</div></div>':'')+extra
- return '<div class="card"><form id="edit">'+fields+'<button class="go" id="submit">'+(kind==='letter'?'편지 봉인하기':kind==='joint'?'우리의 목표 제출하기':names()[me]+'의 답 제출하기')+'</button></form></div>'
+ else fields=area(kind==='award'?'나의 후보':'나의 답','text',90,2,'여기에 적어 주세요')+(left.length?'<div class="leftover"><span class="low">소비 대상 후보에서 고르기</span><div class="row">'+left.map((x,i)=>btn(esc(x),'left'+i,'small')).join('')+'</div></div>':'')+extra
+ return '<div class="card"><form id="edit">'+fields+'<button class="go" id="submit">'+(kind==='letter'?'편지 봉인하기':kind==='joint'?'우리의 목표 제출하기':kind==='snap'?'우리 사진 올리기':names()[me]+'의 답 제출하기')+'</button></form></div>'
 }
 async function shrink(file,side,quality){
  const url=URL.createObjectURL(file),image=new Image()
@@ -12595,12 +12617,12 @@ async function shrink(file,side,quality){
   return out
  }finally{URL.revokeObjectURL(url)}
 }
-function thumb(){if($('photoText'))$('photoText').textContent=photo?'다른 사진으로 바꾸기':'사진 올리기';if($('thumb'))$('thumb').innerHTML=photo?'<div class="stack">'+polaroid(photo,'첨부 사진',' id="pic"')+btn('사진 빼기','remove','small')+'</div>':''}
+function thumb(){if($('photoText'))$('photoText').textContent=photo?q()[1]==='snap'?'다시 찍기':'다른 사진으로 바꾸기':q()[1]==='snap'?'지금 사진 찍기':'사진 올리기';if($('thumb'))$('thumb').innerHTML=photo?'<div class="stack">'+polaroid(photo,'첨부 사진',' id="pic"')+btn('사진 빼기','remove','small')+'</div>':''}
 function initForm(){
  const f=$('edit');if(!f)return
  if(isRank(id()))return initRank(f)
  thumb()
- if($('file'))$('file').onchange=async function(){
+ for(const x of f.querySelectorAll('[type=file]'))x.onchange=async function(){
   const file=this.files[0];if(!file)return
   f.querySelector('button.go').disabled=true;loading=true
   try{
@@ -12609,7 +12631,7 @@ function initForm(){
    photo=encoded;thumb()
   }catch{notify('사진을 읽지 못했어요. JPG나 화면 캡처로 다시 시도해 주세요.')}finally{loading=false;f.querySelector('button.go').disabled=false;this.value=''}
  }
- f.onsubmit=e=>{e.preventDefault();if(loading)return;const data=new FormData(f),kind=q()[1],text=['top','joint'].includes(kind)?data.getAll('item').map(x=>x.trim()).filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n'):data.get('text').trim()+(kind==='score'?'점':'');if(!text)return notify('답을 입력해 주세요.');send('answer',{a:{text,note:(data.get('note')||'').trim(),photo}})}
+ f.onsubmit=e=>{e.preventDefault();if(loading)return;const data=new FormData(f),kind=q()[1],text=['top','joint'].includes(kind)?data.getAll('item').map(x=>x.trim()).filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n'):data.get('text').trim()+(kind==='score'?'점':'');if(kind==='snap'&&!photo)return notify('먼저 둘이 함께 사진을 찍어 주세요.');if(!text&&kind!=='snap')return notify('답을 입력해 주세요.');send('answer',{a:{text,note:(data.get('note')||'').trim(),photo}})}
 }
 // 이심전심 quiz: two choices, five seconds, then one sync rate for the whole quiz.
 const isQuick=k=>!!k&&!isPart(k)&&q(k)[1]==='quick',syncID=String(questions.findIndex(x=>x[1]==='sync'))
@@ -12622,21 +12644,30 @@ const QUICK=5000
 const quickUntil=s=>Date.now()+QUICK+(isPart(s.list[s.i-1])?1900:1000)
 let quickSeen='',syncStart=0
 const quickFlower='M32.3 -10.5Q61.0 0.0 32.3 10.5Q49.4 35.9 20.0 27.5Q18.9 58.0 0.0 34.0Q-18.9 58.0 -20.0 27.5Q-49.4 35.9 -32.3 10.5Q-61.0 0.0 -32.3 -10.5Q-49.4 -35.9 -20.0 -27.5Q-18.9 -58.0 0.0 -34.0Q18.9 -58.0 20.0 -27.5Q49.4 -35.9 32.3 -10.5Z'
+let flashed=false
+// On the TV: a red check sticker lands on the drawing of whoever has handed in the answer.
+const stuck=new Set()
+function checked(i,on){
+ const land=on&&!stuck.has(i);on?stuck.add(i):stuck.delete(i)
+ return '<span class="checked'+(land?' land':'')+'">'+pal(i)+(on?'<svg class="okay" viewBox="-62 -62 124 124" aria-hidden="true"><path d="'+quickFlower+'"/><path class="tick" d="M-17 1L-5 13L18 -12"/></svg>':'')+'</span>'
+}
 function quickStage(){
- const [sec,,title,,opts]=q(),r=round(),me=person(),ask=r.phase==='ask',ks=quickAsked(),mine=role?r.a[me]?.text:'',same=!ask&&sameQuick(r),late=ask?[]:[0,1].filter(i=>!r.a[i]?.text)
+ const [sec,,title,,opts]=q(),r=round(),me=person(),ask=r.phase==='ask',mine=role?r.a[me]?.text:'',same=!ask&&sameQuick(r),late=ask?[]:[0,1].filter(i=>!r.a[i]?.text)
  const first=quickSeen!==prevKey;quickSeen=prevKey
+ const flash=ask&&mine&&!flashed?' flash':'' // only once, not on every redraw
+ flashed=ask&&!!mine
  const panel=(t,i)=>{
-  const who=ask?[]:[0,1].filter(j=>r.a[j]?.text===t),inner='<b>'+esc(t)+'</b>'+(ask?'':'<span class="who">'+who.map(j=>'<span class="palSticker s'+j+'" role="img" aria-label="'+names()[j]+'">'+pal(j)+'</span>').join('')+'</span>')
-  return ask&&role&&!mine?'<button type="button" class="opt o'+i+'" data-do="pick'+i+'">'+inner+'</button>':'<div class="opt o'+i+(ask?mine?mine===t?' mine':' dim':'':who.length?'':' dim')+'">'+inner+'</div>'
+  const who=ask?[]:[0,1].filter(j=>r.a[j]?.text===t),inner=(ask&&mine===t?'<span class="ray" style="--d:-'+Date.now()%18000+'ms"></span>':'')+'<b>'+esc(t)+'</b>'+(ask?'':'<span class="who">'+who.map(j=>'<span class="palSticker s'+j+'" role="img" aria-label="'+names()[j]+'">'+pal(j)+'</span>').join('')+'</span>')
+  return ask&&role&&!mine?'<button type="button" class="opt o'+i+'" data-do="pick'+i+'">'+inner+'</button>':'<div class="opt o'+i+(ask?mine?mine===t?' mine'+flash:' dim':'':who.length?'':' dim')+'">'+inner+'</div>'
  }
  const word=same?'통했습니다!':late.length?'시간 초과!':'동상이몽!'
  const say=late.length===2?'두 사람 모두 못 골랐어요.':late.length?names()[late[0]]+' 님이 5초 안에 못 골랐어요.':same?'':'서로 다른 답! 이유를 들어볼까요?'
  let out='<div class="duel">'+panel(opts[0],0)+'<i class="vs">VS</i>'+panel(opts[1],1)+'</div>'
- if(ask)out='<div class="quickClock" id="quick"><svg viewBox="-62 -62 124 124" aria-hidden="true"><path d="'+quickFlower+'"/></svg><b></b></div>'+out+(role?'<p class="low">'+(mine?'선택 완료! '+names()[1-me]+' 님을 기다리고 있어요.':'더 끌리는 쪽을 바로 눌러 주세요.')+'</p>':'<div class="row">'+names().map((n,i)=>'<span class="chip">'+n+'　'+(r.a[i]?'✓ 선택 완료':'고르는 중…')+'</span>').join('')+'</div>')
+ if(ask)out='<div class="quickClock" id="quick"><svg viewBox="-62 -62 124 124" aria-hidden="true"><path d="'+quickFlower+'"/></svg><b></b></div>'+out+(role?'<p class="low">'+(mine&&r.a[1-me]?'둘 다 골랐어요!':mine?'선택 완료! '+names()[1-me]+' 님을 기다리고 있어요.':'더 끌리는 쪽을 바로 눌러 주세요.')+'</p>':'')
  else out='<div class="verdict'+(same?' same':' diff')+'">'+word+'</div>'+out+'<p class="low">'+(say||'&nbsp;')+'</p>'
  const next=g.list[g.i+1]
  if(role)out+='<div class="actions">'+(ask?btn('건너뛰기','skip','small'):btn(isQuick(next)?'다음 문제　→':next===syncID?'싱크로율 보기　→':!next?'결산 리포트 보기　→':'다음으로　→','next','go'))+'</div>'
- return '<main class="main">'+progress()+'<div class="stage quick'+(ask?'':' open')+(first?' fresh':'')+'"><span class="stamp">'+sections[sec]+'　/　'+(ks.indexOf(id())+1)+' / '+ks.length+'</span><h1>'+esc(title)+'</h1>'+out+'</div></main>'
+ return '<main class="main">'+progress()+'<div class="stage quick'+(ask?'':' open')+(first?' fresh':'')+'"><span class="stamp">'+sections[sec]+'</span><h1>'+esc(title)+'</h1>'+out+'</div></main>'
 }
 // Cut-paper hearts under the rate: red for a match, an empty place for a miss.
 const paperHeart='M133 170L225 138L303 185L378 296L407 203L477 114L575 117L635 160L663 255L641 368L420 620L374 622L77 358V246Z'
@@ -12663,7 +12694,7 @@ function drawHeart(p){ // p from 0 to 100
 const miniHeart=on=>'<svg class="'+(on?'hit':'')+'" viewBox="50 88 650 570" aria-hidden="true">'+(on?'<path class="cast" d="'+paperHeart+'" transform="translate(15 15)"/>':'')+'<path d="'+paperHeart+'"/></svg>'
 function syncStage(){
  const s=syncRate(),last=g.i===g.list.length-1
- let out='<span class="stamp">'+sections[4]+'　/　결과 발표</span><h1>'+(s.of?'우리 부부의 싱크로율은?':'아직 함께 푼 문제가 없어요')+'</h1>'
+ let out='<span class="stamp">'+sections[4]+'</span><h1>'+(s.of?'우리 부부의 싱크로율은?':'아직 함께 푼 문제가 없어요')+'</h1>'
  if(s.of)out+='<div class="syncBox">'+syncHeart+'<b id="syncRate">0%</b></div><div id="syncSay"><div class="verdict same">'+syncWord(s.rate)+'</div><p class="low">'+s.of+'문제 중 '+s.n+'개가 통했어요</p><div class="hearts">'+quickDone().map(k=>miniHeart(sameQuick(g.r[k]))).join('')+'</div></div>'
  if(role)out+='<div class="actions">'+btn(last?'결산 리포트 보기　→':isPart(g.list[g.i+1])?'다음 파트　→':'다음으로　→','next','go')+'</div>'
  return '<main class="main">'+progress()+'<div class="stage sync">'+out+'</div></main>'
@@ -12682,7 +12713,7 @@ function runSync(){ // the heart fills up once, even when the page is redrawn on
 }
 function quickClock(){
  const el=$('quick');if(!el||!g)return
- const left=g.until?g.until-Date.now()-offset:QUICK+1,n=Math.ceil(left/1000),b=el.lastElementChild,t=left>QUICK?'준비':n>0?String(n):'끝!'
+ const left=g.until?g.until-Date.now()-offset:QUICK+1,n=Math.ceil(left/1000),b=el.lastElementChild,t=g.deadline?'OK!':left>QUICK?'준비':n>0?String(n):'끝!'
  if(b.textContent!==t){b.textContent=t;el.classList.toggle('word',t.length>1);el.classList.toggle('hurry',n<3);if(t.length===1){b.style.animation='none';b.offsetWidth;b.style.animation=''}}
 }
 setInterval(quickClock,80)
@@ -12701,7 +12732,7 @@ function quizHost(){
  r.a=r.a.map(a=>a||{text:'',note:'',photo:''});r.phase='show';s.r[k]=r;s.until=0;rev++;remember();share()
 }
 setInterval(quizHost,200)
-const timerLabel=()=>q()[1]==='joint'?'3분 타이머':['pic','rank'].includes(q()[1])?'1분 타이머':'30초 타이머'
+const timerLabel=()=>q()[1]==='joint'?'3분 타이머':['pic','rank','snap'].includes(q()[1])?'1분 타이머':'30초 타이머'
 function controls(r,kind){
  let out='',list=g.list
  const rank=kind==='rank',next=btn(g.i===list.length-1?'결산 리포트 보기　→':isPart(list[g.i+1])?'다음 파트　→':'다음 질문　→','next','go')
@@ -12720,7 +12751,7 @@ function stage(){
  if(id()===syncID)return syncStage()
  if(isRank(id())&&round().phase==='win')return gala(round())
  let [sec,kind,title,desc]=q(),r=round(),me=person(),ask=r.phase==='ask',vote=r.phase==='vote',data=vote?r.v:r.a,done=data.every(Boolean),rank=kind==='rank',out=''
- const titleHtml='<span class="stamp">'+sections[sec]+'　/　'+(vote?rank?r.sum?'결선 투표':'점수 매기기':'비밀 투표':kinds[kind])+'</span><h1>'+esc(title)+'</h1><div id="timer" hidden></div>'
+ const titleHtml='<span class="stamp">'+sections[sec]+'</span><h1>'+esc(title)+'</h1><div id="timer" hidden></div>'
  if(!ask&&!(rank&&vote&&role&&!data[me]))out+=rank&&vote&&r.sum?board(r,ties(r.sum).flatMap(t=>t.ids)):cards(r)
  if(ask||vote){
   if(!role)out+=ask?statusCards(r):'<h2>'+(rank&&!r.sum?'채점':'투표')+' 완료　'+data.filter(Boolean).length+' / 2</h2>'
@@ -12728,10 +12759,10 @@ function stage(){
    if(vote&&rank)out+=scoreForm(r)
    else if(vote)out+='<div class="stack"><h3>'+names()[me]+' 님의 한 표는?</h3><div class="row">'+r.a.map((a,i)=>btn(esc(a.text)+' · '+names()[i],'vote'+i,'p'+i)).join('')+'</div></div>'
    else out+=answerForm(kind,me,r)
-  }else out+='<div class="card stack"><div style="width:min(44vw,170px)">'+pal(me)+'</div><h2>✓ '+(vote?'투표':'답변')+' 완료!</h2>'+(kind==='joint'?'<p>우리의 목표를 곧 공개해요.</p>':'<p>'+names()[1-me]+' 님은 아직 '+(vote?'투표':'작성')+' 중이에요.</p><p class="low">두 사람 모두 제출하면 자동으로 공개돼요.</p>')+'</div>'
+  }else out+='<div class="card stack"><div style="width:min(44vw,170px)">'+pal(me)+'</div><h2>✓ '+(vote?'투표':'답변')+' 완료!</h2>'+(together(id())?'<p>'+(kind==='joint'?'우리의 목표를':'우리의 사진을')+' 곧 공개해요.</p>':'<p>'+names()[1-me]+' 님은 아직 '+(vote?'투표':'작성')+' 중이에요.</p><p class="low">두 사람 모두 제출하면 자동으로 공개돼요.</p>')+'</div>'
  }else if(result(r))out+='<div class="result">'+result(r)+'</div>'
  if(role)out+=controls(r,kind)
- return '<main class="main">'+progress()+'<div class="stage">'+titleHtml+(ask||vote?'<p class="low'+(kind==='joint'?' must">'+caution+'<span>':'">')+(vote?rank?r.sum?'동점 후보끼리 마지막 승부예요.':'각 후보에 5점, 3점, 1점 중 하나를 주세요.':'올해의 수상작에 한 표를 던져 주세요.':esc(desc))+(kind==='joint'?'</span>':'')+'</p>':'')+out+'</div></main>'
+ return '<main class="main">'+progress()+'<div class="stage">'+titleHtml+(ask||vote?'<p class="low'+(together(id())?' must">'+caution+'<span>':'">')+(vote?rank?r.sum?'동점 후보끼리 마지막 승부예요.':'각 후보에 5점, 3점, 1점 중 하나를 주세요.':'올해의 수상작에 한 표를 던져 주세요.':esc(desc))+(together(id())?'</span>':'')+'</p>':'')+out+'</div></main>'
 }
 function book(){
  const ks=g.list.filter(k=>g.r[k]&&g.r[k].phase!=='ask'),quiz=ks.filter(k=>q(k)[1]==='guess'),keep=k=>q(k)[0]===7||q(k)[1]==='letter',sealed=ks.some(keep),told=ks.some(k=>keep(k)&&q(k)[1]!=='letter'),quick=ks.filter(isQuick)
@@ -12754,8 +12785,9 @@ function pop(){
 function tick(){
  if(!g||!g.deadline||g.home){if($('fx').textContent)$('fx').textContent='';return}
  const count=Math.max(0,Math.min(3,Math.ceil((g.deadline-Date.now()-offset)/1000)))
- const txt=round().phase==='vote'?isRank(id())&&!round().sum?'두 사람 모두 채점 완료!':'두 사람 모두 투표 완료!':q()[1]==='joint'?'우리의 목표 완성!':'두 사람 모두 답변 완료!'
- if(isQuick(id()))return void($('fx').textContent||($('fx').innerHTML='<small>둘 다 골랐어요!</small>공개!'))
+ const txt=round().phase==='vote'?isRank(id())&&!round().sum?'모두 채점 완료했어요!':'모두 투표 완료했어요!':q()[1]==='joint'?'우리의 목표 완성!':q()[1]==='snap'?'올해 마지막 한 장 완성!':'모두 답변 완료했어요!'
+ if(isQuick(id()))return void($('fx').textContent||($('fx').innerHTML='<small>둘 다 골랐어요!</small><b class="go">공개!</b>'))
+ if(!firstReveal(g,id()))return void($('fx').textContent||($('fx').innerHTML='<b class="say">'+txt+'</b>'))
  $('fx').innerHTML='<small>'+txt+'</small>'+(count||'★')
 }
 setInterval(tick,100)
@@ -13178,6 +13210,7 @@ function share(reset=false,own=0){
  if(reset){dispose(true);mainScreen();return}
  apply(mask(role),own===role&&own!==0)
 }
+const firstReveal=(s,k)=>(!s.r[k]||s.r[k].phase==='ask')&&!Object.entries(s.r).some(([x,v])=>x!==k&&v.phase!=='ask')
 function finishLocal(){
  if(!master||!master.deadline)return
  const r=master.r[master.list[master.i]]
@@ -13204,9 +13237,10 @@ function command(c,p){
   switch(c.op){
   case 'answer':
    if(r.phase!=='ask'||r.a[idx]||!c.a||typeof c.a.text!=='string'||c.a.text.length>260||typeof c.a.note!=='string'||typeof c.a.photo!=='string'||c.a.photo.length>1200000||c.a.photo&&!c.a.photo.startsWith('data:image/jpeg;base64,'))return false
+   if(q(k)[1]==='snap'&&!c.a.photo)return false
    if(isQuick(k)&&!q(k)[4].includes(c.a.text))return false
    if(isRank(k)?!goodItems(c.a.items):c.a.items)return false
-   r.a[idx]=c.a;if(q(k)[1]==='joint')r.a[1-idx]=c.a;break
+   r.a[idx]=c.a;if(together(k))r.a[1-idx]={...c.a,photo:''};break
   case 'vote':if(r.phase!=='vote'||r.v[idx]||!(isRank(k)?goodVote(r,c.n):[1,2].includes(c.n)))return false;r.v[idx]=c.n;break
   case 'ballot':if(!['show','tie'].includes(r.phase))return false;r.v=[0,0];r.phase='vote';s.until=0;break
   case 'settle':if(isRank(k)||!['show','tie'].includes(r.phase)||![1,2,3].includes(c.n))return false;r.win=c.n;r.phase='win';s.until=0;break
@@ -13216,7 +13250,7 @@ function command(c,p){
   }
   if(c.op!=='redo')s.r[k]=r
   if((c.op==='answer'&&r.a.every(Boolean))||(c.op==='vote'&&r.v.every(Boolean))){
-    const wait=isQuick(k)?900:3300;s.deadline=Date.now()+wait;s.until=0;timer=setTimeout(finishLocal,wait+10)
+    const wait=isQuick(k)?900:firstReveal(s,k)?3300:1500;s.deadline=Date.now()+wait;s.until=0;timer=setTimeout(finishLocal,wait+10)
   }
  }
  rev++;remember();share(false,c.op==='timer'?0:p);return true
