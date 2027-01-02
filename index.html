@@ -410,9 +410,29 @@ button.opt:hover:not(:disabled){box-shadow:-7px 7px var(--ink)}button.opt:active
 .invite .roomgrid .sides div{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:.5em;align-items:center;text-align:left;padding:.4em .5em}
 .invite .roomgrid .sides svg{grid-row:1/5;width:clamp(44px,8vh,62px);margin:0}.invite .roomgrid .sides b{grid-row:2}.invite .roomgrid .sides .low{grid-row:3;font-size:.8em;letter-spacing:-.03em}
 .invite .roomcode{gap:.45em}.invite .roomcode .qr{width:min(62vw,36vh,260px)}
-.invite .modeFooter{padding-top:.6em;gap:.45em}.invite .modeFooter .low{margin:0;width:100%;text-align:center}
+.invite .modeFooter{padding-top:.6em;gap:.45em}
 }
-@media(max-width:599px) and (max-height:700px){.invite .roomgrid .stamp{display:none}.invite .roomcode .qr{width:min(62vw,31vh)}.invite .modeFooter .low{display:none}}
+@media(max-width:599px) and (max-height:700px){.invite .roomgrid .stamp{display:none}.invite .roomcode .qr{width:min(62vw,31vh)}}
+#calendar .under{position:absolute;top:0;left:0;z-index:0}
+#calendar .torn{position:absolute;top:0;left:0;width:100%;aspect-ratio:600/731;z-index:1;pointer-events:none}
+#calendar .torn span{position:absolute;top:0;height:100%;overflow:hidden;will-change:transform;backface-visibility:hidden}
+#calendar .torn svg{width:100%;height:100%;overflow:hidden}
+.rail{-webkit-text-stroke:.055em currentColor;paint-order:stroke fill}
+/* who am I: larger drawings, the same space above, between and below; the status line takes room only when it says something */
+:is(#who,#edit) .whoPick label{gap:0;padding:1.05em .5em}
+:is(#who,#edit) .whoPick svg{width:min(88%,172px,21vh)}
+:is(#who,#edit) .whoPick b{margin-top:.82em;line-height:1.15}
+:is(#who,#edit) .whoPick small{min-height:0;margin-top:.35em}
+:is(#who,#edit) .whoPick:not(:has(small:not(:empty))) small{display:none}
+:is(#who,#edit) .whoPick small:empty:before{content:'\00a0'}
+@media(max-height:800px){#who{gap:.85em;margin-top:.6em}:is(#who,#edit) .whoPick label{padding:.8em .5em}:is(#who,#edit) .whoPick b{margin-top:.66em}:is(#who,#edit) .whoPick svg{width:min(88%,172px,18vh)}#who+.modeFooter{margin-top:.6em}}
+/* the page below grows into the next screen */
+#calendar .unfold{position:absolute;inset:0;pointer-events:none}
+#calendar .unfold i{position:absolute;display:block;box-sizing:border-box}
+#calendar .unMark{position:absolute;z-index:3;pointer-events:none;left:0;top:0;fill:#fff2d7;color:#fff2d7;transform-origin:0 0;will-change:transform}
+#calendar .unMark use{filter:url(#creamPrint)}
+#edit .whoPick label{display:flex;cursor:pointer}#edit .whoPick label input{margin:0;padding:0;border:0}#edit .whoPick b{max-width:100%}
+@media(max-height:700px){#edit .whoPick svg{width:min(88%,15vh)}}
 .nameTag{display:block;flex:none;height:auto;width:min(100%,calc(var(--w)*3.9em));margin:0 auto;overflow:visible;transform:rotate(-1.6deg);filter:drop-shadow(0 1.5px 1px #0003)}
 .pair .card:has(.nameTag){justify-content:flex-start}
 .p1 .nameTag{transform:rotate(1.4deg)}
@@ -441,6 +461,15 @@ button.opt:hover:not(:disabled){box-shadow:-7px 7px var(--ink)}button.opt:active
  <noscript><p style="position:absolute;z-index:9;top:0;left:0;right:0;margin:0;padding:1em;background:#005b45;color:#fff;text-align:center">지금은 미리보기 화면이라 눌러도 움직이지 않아요. Safari나 Chrome에서 열어 주세요.</p></noscript>
  <button type="button" class="day" id="startDay" aria-label="2026년 12월 31일 목요일, 달력 한 장을 뜯어 우리 부부 연말결산 시작하기">
   <span class="plate"></span>
+  <svg class="under" aria-hidden="true" viewBox="0 0 600 730" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+   <defs><path id="bone7" d="M0 1H117V46C97 98 85 162 81 242H32C37 162 50 98 70 44H0Z"/><g id="nextYear"><use xlink:href="#bone2"/><use xlink:href="#bone0" x="130"/><use xlink:href="#bone2" x="259"/><use xlink:href="#bone7" x="389"/></g></defs>
+   <path d="M2 90V728H598V90Z" fill="#fff7e6" stroke="#00614a" stroke-width="4"/>
+   <g stroke="#00614a" fill="none"><path d="M29 117H571M29 180H571" stroke-width="3.2"/><path d="M29 124H571M29 187H571" stroke-width="1.6"/></g>
+   <g text-anchor="middle" fill="#e03828" font-size="23" stroke="#e03828" stroke-width="1.7" stroke-linejoin="round"><text x="102" y="160" textLength="128" lengthAdjust="spacingAndGlyphs">JANUARY</text><text x="498" y="160" textLength="104" lengthAdjust="spacingAndGlyphs">FRIDAY</text><text x="300" y="163" fill="#00614a" font-size="34" stroke="#00614a" stroke-width="2" textLength="88" lengthAdjust="spacingAndGlyphs">1 . 1</text></g>
+   <g fill="#e03828"><use xlink:href="#dayStar" transform="translate(210 152) scale(.48)"/><use xlink:href="#dayStar" transform="translate(390 152) scale(.48)"/></g>
+   <g transform="translate(26 262) scale(1.073 1.62)"><use xlink:href="#nextYear" fill="none" stroke="#00614a" stroke-width="3.5" transform="translate(6 5)"/><use xlink:href="#nextYear" fill="#00664d" stroke="#fff7e6" stroke-width="4" paint-order="stroke fill"/></g>
+   <g fill="#e03828"><use xlink:href="#dayStar" transform="translate(540 226) scale(.86)"/><use xlink:href="#dayStar" transform="translate(513 213) scale(.36)"/><use xlink:href="#dayStar" transform="translate(52 692) scale(.8)"/></g>
+  </svg>
   <svg class="leaf" aria-hidden="true" viewBox="0 0 600 730" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <defs>
     <path id="dayStar" d="M0-22Q3-3 19 0Q3 3 0 22Q-3 3-19 0Q-3-3 0-22Z"/>
@@ -453,10 +482,10 @@ button.opt:hover:not(:disabled){box-shadow:-7px 7px var(--ink)}button.opt:active
       <path d="M0 102.8L3 99.2L6 98.4L9 110.9L12 102.2L15 105.7L18 102.0L21 104.8L24 99.5L27 101.0L30 103.7L33 106.3L36 114.1L39 101.3L42 102.9L45 103.1L48 104.4L51 101.3L54 99.4L57 99.5L60 100.1L63 104.2L66 100.7L69 96.8L72 98.9L75 109.4L78 96.5L81 102.4L84 103.2L87 100.9L90 102.3L93 102.0L96 101.1L99 100.7L102 99.2L105 102.7L108 100.0L111 101.0L114 100.3L117 106.1L120 100.6L123 104.9L126 98.8L129 105.7L132 110.3L135 102.4L138 103.7L141 110.9L144 102.5L147 100.4L150 106.5L153 105.2L156 103.0L159 104.4L162 99.3L165 105.2L168 101.6L171 110.3L174 107.4L177 103.1L180 109.3L183 101.9L186 102.4L189 109.4L192 97.0L195 97.4L198 100.7L201 97.0L204 101.4L207 97.7L210 101.0L213 100.1L216 99.7L219 96.0L222 106.0L225 100.4L228 100.6L231 98.2L234 102.0L237 97.4L240 103.0L243 107.4L246 102.2L249 105.0L252 104.2L255 110.0L258 103.7L261 104.7L264 100.2L267 106.2L270 100.8L273 106.2L276 100.0L279 103.8L282 102.3L285 103.7L288 102.4L291 102.9L294 98.8L297 97.9L300 100.6L303 99.1L306 99.8L309 101.3L312 97.8L315 100.6L318 95.9L321 100.5L324 98.8L327 101.1L330 98.6L333 99.1L336 100.5L339 100.2L342 99.9L345 109.7L348 104.8L351 101.2L354 103.6L357 103.7L360 101.7L363 103.1L366 98.3L369 103.8L372 98.9L375 101.6L378 101.6L381 103.5L384 106.0L387 101.9L390 104.8L393 99.4L396 105.7L399 100.2L402 102.7L405 104.2L408 98.8L411 102.4L414 100.7L417 100.7L420 101.7L423 97.9L426 96.7L429 105.0L432 102.4L435 98.2L438 97.6L441 97.8L444 102.4L447 99.9L450 99.3L453 97.5L456 98.2L459 107.8L462 103.0L465 101.0L468 98.1L471 108.3L474 103.4L477 103.9L480 103.5L483 103.0L486 103.7L489 101.6L492 104.7L495 99.3L498 99.5L501 104.5L504 100.7L507 107.3L510 104.1L513 109.5L516 101.1L519 100.9L522 105.8L525 101.8L528 101.5L531 99.9L534 103.8L537 101.7L540 103.1L543 97.2L546 101.6L549 99.0L552 96.4L555 102.3L558 99.8L561 97.2L564 96.2L567 101.7L570 105.5L573 97.6L576 100.5L579 98.2L582 96.1L585 102.3L588 101.3L591 100.7L594 100.8L597 98.7L600 104.0L600 730H0Z" fill="#fff7e5"/>
       <path d="M2 101V728H598V101" stroke="#d63424" stroke-width="4" fill="none"/>
       <g stroke="#da3b2c" fill="none"><path d="M29 117H571M29 180H571" stroke-width="3.2"/><path d="M29 124H571M29 187H571" stroke-width="1.6"/></g>
-   <g text-anchor="middle" fill="#00614a" font-size="23">
+   <g text-anchor="middle" fill="#00614a" font-size="23" stroke="#00614a" stroke-width="1.7" stroke-linejoin="round">
     <text x="111" y="160" textLength="149" lengthAdjust="spacingAndGlyphs">DECEMBER</text>
     <text x="489" y="160" textLength="147" lengthAdjust="spacingAndGlyphs">THURSDAY</text>
-    <text x="300" y="163" fill="#e03828" font-size="34" textLength="119" lengthAdjust="spacingAndGlyphs">12 . 31</text>
+    <text x="300" y="163" fill="#e03828" font-size="34" stroke="#e03828" stroke-width="2" textLength="119" lengthAdjust="spacingAndGlyphs">12 . 31</text>
    </g>
    <g fill="#00634c"><use xlink:href="#dayStar" transform="translate(210 152) scale(.48)"/><use xlink:href="#dayStar" transform="translate(390 152) scale(.48)"/></g>
    <g transform="translate(26 218) scale(1.073 1.2)">
@@ -12613,7 +12642,7 @@ function answerForm(kind,me,r){
  let fields
  if(kind==='snap')fields=big.replace('사진 올리기','지금 사진 찍기').replace('앨범에서 고르거나 바로 찍어 주세요','누르면 카메라가 열려요').replace('accept="image/*"','accept="image/*" capture="user"')+'<label class="album">이미 찍었다면 앨범에서 고르기<input type="file" accept="image/*"></label>'+area('지금 우리의 한마디 <span class="low">선택</span>','text',60,2,'올해를 보내며 한마디',false)
  else if(kind==='pic')fields=big+area('어떤 순간인가요?','text',90,2,'이 사진을 고른 이유')
- else if(kind==='point')fields='<label>누구를 지목할까요?<select required name="text"><option value="">선택해 주세요</option>'+g.names.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>'
+ else if(kind==='point')fields='<div class="whoPick" role="radiogroup" aria-label="누구를 지목할까요?">'+g.names.map((x,i)=>'<label class="p'+i+'"><input type="radio" name="text" value="'+esc(x)+'">'+pal(i)+'<b>'+esc(x)+'</b></label>').join('')+'</div>'
  else if(kind==='guess')fields=area('나의 답','text',90,2,'여기에 적어 주세요')+(shot?big:'')+area(you+'의 답은 뭘까요?','note',90,2,'상대가 쓸 것 같은 답')
  else if(kind==='match')fields=area('나의 답','text',90,2,'여기에 적어 주세요')
  else if(kind==='score')fields='<label>나의 점수 <span class="low">0~100점</span><input name="text" type="number" inputmode="numeric" min="0" max="100" step="1" required placeholder="100점 만점에 몇 점?"></label>'+area('이유','note',140,3,'왜 이 점수를 줬나요?',false)
@@ -12649,7 +12678,7 @@ function initForm(){
    photo=encoded;thumb()
   }catch{notify('사진을 읽지 못했어요. JPG나 화면 캡처로 다시 시도해 주세요.')}finally{loading=false;f.querySelector('button.go').disabled=false;this.value=''}
  }
- f.onsubmit=e=>{e.preventDefault();if(loading)return;const data=new FormData(f),kind=q()[1],text=['top','joint'].includes(kind)?data.getAll('item').map(x=>x.trim()).filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n'):data.get('text').trim()+(kind==='score'?'점':'');if(kind==='snap'&&!photo)return notify('먼저 둘이 함께 사진을 찍어 주세요.');if(!text&&kind!=='snap')return notify('답을 입력해 주세요.');send('answer',{a:{text,note:(data.get('note')||'').trim(),photo}})}
+ f.onsubmit=e=>{e.preventDefault();if(loading)return;const data=new FormData(f),kind=q()[1],text=['top','joint'].includes(kind)?data.getAll('item').map(x=>x.trim()).filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n'):(data.get('text')||'').trim()+(kind==='score'?'점':'');if(kind==='snap'&&!photo)return notify('먼저 둘이 함께 사진을 찍어 주세요.');if(!text&&kind!=='snap')return notify(kind==='point'?'아내와 남편 중 한 명을 골라 주세요.':'답을 입력해 주세요.');send('answer',{a:{text,note:(data.get('note')||'').trim(),photo}})}
 }
 // 이심전심 quiz: two choices, five seconds, then one sync rate for the whole quiz.
 const isQuick=k=>!!k&&!isPart(k)&&q(k)[1]==='quick',syncID=String(questions.findIndex(x=>x[1]==='sync'))
@@ -12866,8 +12895,7 @@ function lobby(){
  if(isDisplay||inviting()&&!partnerOn()){
   const title=tv?'두 분 모두 이 QR을<br>찍어 주세요':isDisplay?'첫 번째 폰으로<br>QR을 찍어 주세요':'상대방을 <br>초대해 주세요'
   const desc=direct?(location.protocol==='file:'||location.protocol==='about:'?'휴대폰 기본 카메라로는 열리지 않는 QR이에요.<br>상대 기기에서 같은 파일을 열고 ‘방 참여하기’에서 찍어 주세요.':(tv?'QR을 찍으면 이름과 아내·남편을 고를 수 있어요.':'상대방 폰으로 이 QR을 찍어 주세요.')):(tv?'먼저 찍은 분이 아내, 다음 분이 남편 자리예요.':isDisplay?'같은 QR이 첫 번째 폰에도 뜨면 두 번째 폰으로 찍어 주세요.':'두 번째 폰의 기본 카메라로 아래 QR을 찍어 주세요.')
-  const note=direct?'결산이 끝날 때까지 이 창을 열어 두세요.':tv?'결산이 끝날 때까지 PC 실행 창을 열어 두세요.':'PC 실행 창은 열어 두세요. 결산은 두 폰에서만 진행해요.'
-  return '<div class="coverpad">'+rail+'<div class="roomgrid"><div class="stack"><span class="stamp">'+(tv?'발표 모드':'간략 모드')+'</span><h1 id="roomTitle">'+title+'</h1><p class="low" id="roomDesc">'+desc+'</p>'+slots()+'</div>'+roomCode()+'</div><div class="modeFooter"><p class="low">'+note+'</p>'+(direct&&role?btn('이름 · 역할 바꾸기','again','small'):'')+btn('모드 선택','home','small')+'</div></div>'
+  return '<div class="coverpad">'+rail+'<div class="roomgrid"><div class="stack"><span class="stamp">'+(tv?'발표 모드':'간략 모드')+'</span><h1 id="roomTitle">'+title+'</h1><p class="low" id="roomDesc">'+desc+'</p>'+slots()+'</div>'+roomCode()+'</div><div class="modeFooter">'+(direct&&role?btn('이름 · 역할 바꾸기','again','small'):'')+btn('모드 선택','home','small')+'</div></div>'
  }
  return '<main class="main stack">'+slots()+setup()+(direct?btn('이름 · 역할 바꾸기','again','small'):'')+'</main>'
 }
@@ -13552,7 +13580,7 @@ function printTexture(){
 function partCover(){const c=$('calendar');return c&&c.dataset.part?c:null}
 function partMarkup(n){
  const [title,note,wall,plate,main,ink]=partPages[n],size=Math.min(138,452/Math.max(...title.map(x=>[...x].reduce((w,c)=>w+(/[가-힣]/.test(c)?.93:/[A-Za-z0-9]/.test(c)?.6:.34),0))))
- let s=startMarkup.replace(/<noscript>[\s\S]*?<\/noscript>/,'').replace(/#(?:(d63424|da3b2c|e03828|d92d21|e63824|dc3624)|00614a|00634c|00664d|075d47|006247|b22f1c)\b/g,(_,red)=>red?main:ink)
+ let s=startMarkup.replace(/<noscript>[\s\S]*?<\/noscript>/,'').replace(/(<svg class="under"[^>]*>)[\s\S]*?<\/svg>/,(_,tag)=>tag+'<path d="M2 90V728H598V90Z" fill="#fff7e6" stroke="'+partPages[n][4]+'" stroke-width="4"/></svg>').replace(/#(?:(d63424|da3b2c|e03828|d92d21|e63824|dc3624)|00614a|00634c|00664d|075d47|006247|b22f1c)\b/g,(_,red)=>red?main:ink)
  s=s.replace('<div id="calendar"','<div id="calendar" data-part="'+(n+1)+'" style="--wall:'+wall+';--plate:'+plate+'"')
  s=s.replace(/aria-label="[^"]*"/,'aria-label="파트 '+partNo('p'+n)+', '+esc(sections[n])+(role?', 달력을 뜯고 시작하기':'')+'"')
  s=s.replace(/<text x="111"[^>]*>DECEMBER<\/text>/,'<text x="111" y="160" textLength="92" lengthAdjust="spacingAndGlyphs">PART '+partNo('p'+n)+'</text>')
@@ -13589,27 +13617,26 @@ function removeCalendar(){
 const tears=new WeakMap(),clamp1=x=>Math.max(0,Math.min(1,x)),easeTear=x=>clamp1(x)**2*(3-2*clamp1(x))
 function tearOf(cover){
  let t=tears.get(cover);if(t)return t
- const ns='http://www.w3.org/2000/svg',count=18,step=600/count,paper=cover.querySelector('#tornPage'),defs=cover.querySelector('.leaf defs')
- const element=(parent,name,attrs)=>{
-  const tag=document.createElementNS(ns,name)
-  Object.keys(attrs).forEach(k=>tag.setAttribute(k,attrs[k]))
-  parent.appendChild(tag);return tag
- }
- t={rip:0,fall:0,k:.000407,left:false,taps:0,turn:0,strips:[],step}
+ // Every strip is its own layer: drawn once, then only moved. Redrawing the big outlined titles on every frame was too slow.
+ const ns='http://www.w3.org/2000/svg',link='http://www.w3.org/1999/xlink',count=18,step=600/count,wide=step+3.2,leaf=cover.querySelector('.leaf'),paper=document.createElement('span')
+ paper.className='torn';paper.setAttribute('aria-hidden','true')
+ t={rip:0,fall:0,k:.000407,left:false,taps:0,turn:0,strips:[],step,size:1,paper,flat:cover.querySelector('#flatPage')}
  for(let i=0;i<count;i++){
-  const clip=element(defs,'clipPath',{id:'ripBand'+i,clipPathUnits:'userSpaceOnUse'})
-  element(clip,'rect',{'shape-rendering':'crispEdges',x:i*step-1.6,y:0,width:step+3.2,height:731})
-  const band=element(paper,'g',{}),cut=element(band,'g',{'clip-path':'url(#ripBand'+i+')'}),print=element(cut,'use',{opacity:'.999'})
-  print.setAttributeNS('http://www.w3.org/1999/xlink','href','#printedPage')
-  t.strips.push(band)
+  const x=i*step-1.6,strip=document.createElement('span'),svg=document.createElementNS(ns,'svg'),print=document.createElementNS(ns,'use')
+  strip.style.cssText='left:'+x/6+'%;width:'+wide/6+'%;transform-origin:'+-x/wide*100+'% 0'
+  svg.setAttribute('viewBox',x+' 0 '+wide+' 731');print.setAttributeNS(link,'href','#printedPage')
+  svg.appendChild(print);strip.appendChild(svg);paper.appendChild(strip);t.strips.push(strip)
  }
- t.flat=cover.querySelector('#flatPage');paper.setAttribute('visibility','hidden');t.paper=paper
+ paper.style.visibility='hidden';leaf.parentNode.insertBefore(paper,leaf.nextSibling)
  tears.set(cover,t);return t
 }
-function loosen(t,on){t.flat.setAttribute('visibility',on?'hidden':'visible');t.paper.setAttribute('visibility',on?'visible':'hidden')}
+function loosen(t,on){
+ if(on)t.size=t.paper.offsetWidth/600
+ t.flat.setAttribute('visibility',on?'hidden':'visible');t.paper.style.visibility=on?'visible':'hidden'
+}
 // Adjacent pieces follow a continuous bend. The glued part stays until the tear reaches it.
 function drawTear(t){
- const {rip,fall,k,step,left}=t,n=t.strips.length
+ const {rip,fall,k,step,left,size}=t,n=t.strips.length
  const front=600*(1-rip)+Math.sin(rip*38)*Math.sin(rip*Math.PI)*6
  const relax=easeTear(fall*2.4),tilt=(.21+.19*fall)*relax
  const sag=x=>k*Math.max(0,x-front)**2*(1-relax)+x*tilt
@@ -13618,7 +13645,7 @@ function drawTear(t){
   const x=i*step,y=sag(x),slope=(sag(x+step)-y)/step
   const lean=-.082*rip*(1-relax)-tilt,scale=1-.05*rip*(1-relax)-.045*relax
   const slip=dx-102*lean,shift=dy+y-slope*x+102*(1-scale)
-  t.strips[left?n-1-i:i].setAttribute('transform',left?'matrix(1 '+-slope+' '+-lean+' '+scale+' '+-slip+' '+(shift+600*slope)+')':'matrix(1 '+slope+' '+lean+' '+scale+' '+slip+' '+shift+')')
+  t.strips[left?n-1-i:i].style.transform=left?'matrix(1,'+-slope+','+-lean+','+scale+','+-slip*size+','+(shift+600*slope)*size+')':'matrix(1,'+slope+','+lean+','+scale+','+slip*size+','+shift*size+')'
  }
 }
 const waitingPart=c=>!!(c.dataset.part&&g&&g.i>=0&&isPart(id())&&String(+id()[1]+1)===c.dataset.part)
@@ -13632,17 +13659,49 @@ function tearOff(){
  }
  openCalendar()
 }
+// The page below is the next page: band, paper and shadow of the calendar grow into the frame of the next screen,
+// what was printed on it fades, and then the new content appears on the same paper.
+const UNFOLD=840
+function unfold(cover){
+ const folio=document.querySelector('#app .folio'),head=folio&&folio.querySelector('header'),word=folio&&folio.querySelector('.wordmark')
+ const printed=[cover.querySelector('.under'),cover.querySelector('.binding')],show=(ms,from,time)=>{cover.style.opacity=String(1-easeTear((ms-from)/time))}
+ if(!head||!word)return ms=>show(ms,0,400)
+ const rgb=c=>{const m=c.match(/[\d.]+/g);return m.slice(0,3).map(Number)},look=getComputedStyle,box=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height]}
+ const day=box(cover.querySelector('.day')),u=day[2]/600,F=box(folio),style=look(folio),edge=parseFloat(style.borderTopWidth)||0
+ const cast=style.boxShadow.match(/(rgba?\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px/)||[0,'rgb(0,130,99)',0,0]
+ const make=name=>{const e=document.createElement('i');e.className=name;layer.appendChild(e);return e}
+ const layer=document.createElement('div');layer.className='unfold'
+ const shade=make('unShade'),sheet=make('unSheet'),band=make('unBand'),mark=word.cloneNode(true)
+ const wall=cover.querySelector('.calWall'),plate=cover.querySelector('.plate'),line=cover.querySelector('.under path[stroke]')
+ const parts=[
+  [shade,box(plate),[F[0]+ +cast[2],F[1]+ +cast[3],F[2],F[3]],look(plate).backgroundColor,cast[1]],
+  [sheet,[day[0],day[1]+20*u,day[2],day[3]-20*u],F,'rgb(255,247,229)',style.backgroundColor],
+  [band,[day[0],day[1],day[2],88*u],box(head),look(cover.querySelector('.binding rect')).fill,look(head).backgroundColor]
+ ].map(([e,a,b,from,to])=>[e,a,b,rgb(from),rgb(to)])
+ const ink=[rgb(look(line).stroke),rgb(style.borderTopColor)],air=[rgb(look(wall).backgroundColor),rgb(look(document.body).backgroundColor)]
+ const A=[day[0]+(177.63+68*.117)*u,day[1]+(3.4+32*.117)*u,1962*.117*u],B=box(word)
+ const mix=(a,b,p)=>a+(b-a)*p,paint=(a,b,p)=>'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],p)))+')'
+ mark.setAttribute('class','unMark');cover.appendChild(mark);mark.style.cssText='width:'+B[2]+'px;height:'+B[3]+'px'
+ cover.insertBefore(layer,cover.querySelector('.day'));plate.style.visibility='hidden';cover.querySelector('.binding g').style.visibility='hidden'
+ return ms=>{
+  const p=easeTear((ms-90)/500),out=String(1-easeTear(ms/180))
+  printed.forEach(e=>{e.style.opacity=out})
+  parts.forEach(([e,a,b,from,to])=>{['left','top','width','height'].forEach((k,i)=>{e.style[k]=mix(a[i],b[i],p)+'px'});e.style.backgroundColor=paint(from,to,p)})
+  sheet.style.border=mix(4*u,edge,p)+'px solid '+paint(ink[0],ink[1],p);wall.style.backgroundColor=paint(air[0],air[1],p)
+  mark.style.transform='translate('+mix(A[0],B[0],p)+'px,'+mix(A[1],B[1],p)+'px) scale('+mix(A[2]/B[2],1,p)+')'
+  show(ms,545,UNFOLD-560)
+ }
+}
 function openCalendar(){
  const cover=$('calendar')
  if(!cover||cover.classList.contains('ripping'))return
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){if(!waitingPart(cover))removeCalendar();return}
  const t=tearOf(cover),from=t.rip;t.turn++;pull=null
- const rect=cover.querySelector('.day').getBoundingClientRect(),W=cover.offsetWidth,H=cover.offsetHeight
+ const rect=cover.querySelector('.day').getBoundingClientRect(),H=cover.offsetHeight
  t.drop=730*H/rect.height+235
  cover.classList.remove('tugging');cover.classList.add('ripping');loosen(t,true)
- const tab=cover.querySelector('.binding'),plate=cover.querySelector('.plate'),wall=cover.querySelector('.calWall')
- const RIP=Math.max(130,700*(1-from)),OPEN=RIP+1080,END=OPEN+480 // at OPEN the paper has left the picture
- let ms=0,held=0,last=performance.now()
+  const RIP=Math.max(130,700*(1-from)),OPEN=RIP+(cover.dataset.part?980:1760),END=OPEN+UNFOLD // at OPEN the paper has left the picture, and on the main page 2027 has been on show for a moment
+ let ms=0,held=0,grow=null,last=performance.now()
  function frame(now){
   if(!cover.isConnected)return
   const gone=Math.min(60,Math.max(0,now-last));last=now // a slow phone plays every moment instead of skipping the end
@@ -13655,16 +13714,7 @@ function openCalendar(){
   if(ms>=END){removeCalendar();return}
   const p=clamp1(ms/RIP)
   t.rip=from+(1-from)*(from?1-(1-p)**2:easeTear(p));t.fall=clamp1((ms-RIP)/950);drawTear(t)
-  if(ms>=OPEN){
-   // Open a window onto the next page, which has been waiting behind the wall.
-   const spread=easeTear((ms-OPEN)/420),l=rect.left*(1-spread),r=rect.right+(W-rect.right)*spread
-   const top=(rect.top+rect.height*.131)*(1-spread),bottom=rect.bottom+(H-rect.bottom)*spread
-   wall.style.clipPath='polygon(0 0,100% 0,100% 100%,0 100%,0 0,'+l+'px '+top+'px,'+l+'px '+bottom+'px,'+r+'px '+bottom+'px,'+r+'px '+top+'px,'+l+'px '+top+'px)'
-   plate.style.clipPath='inset(0 '+(100*easeTear((ms-OPEN)/170))+'% 0 0)'
-   tab.style.transform='translateY('+(-easeTear((ms-OPEN-40)/380)*(rect.top+rect.height*.17))+'px)'
-   cover.querySelector('.fibres').style.opacity=String(.80*(1-easeTear((ms-OPEN)/440)))
-  }
-  if(ms>OPEN+430){wall.hidden=true;plate.hidden=true;tab.style.visibility='hidden'}
+  if(ms>=OPEN){grow=grow||unfold(cover);grow(ms-OPEN)}
   requestAnimationFrame(frame)
  }
  requestAnimationFrame(frame)
@@ -13727,6 +13777,7 @@ function calendarClick(e){
 function watchCalendar(){
  const c=$('calendar');c.addEventListener('click',calendarClick);c.addEventListener('pointerdown',pullStart);c.addEventListener('pointermove',pullMove)
  c.addEventListener('pointerup',pullEnd);c.addEventListener('pointercancel',pullEnd)
+ setTimeout(()=>{if(c.isConnected)tearOf(c)},650) // ready before the first touch
 }
 try{printTexture()}catch{}
 watchCalendar()
